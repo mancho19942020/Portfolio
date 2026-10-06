@@ -6,6 +6,7 @@ import { NavBar } from '../components/NavBar';
 import { LoadingImage } from '../components/LoadingImage';
 import { HeroPhysics } from '../components/HeroPhysics';
 import { resolvedLogos } from '../components/ToolsCarousel';
+import { DraggableTicker as Ticker } from '../components/DraggableTicker';
 import { EXPERIENCE, PROJECTS, SKILLS } from '../constants';
 
 const projectOrder = [
@@ -21,30 +22,6 @@ const projectOrder = [
 const orderedProjects = PROJECTS
   .filter((project) => projectOrder.includes(project.id))
   .sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
-
-function Ticker({ items, duration = 48, reverse = false, tools = false }: {
-  items: Array<{ label: string; src?: string; darkContrast?: boolean }>;
-  duration?: number;
-  reverse?: boolean;
-  tools?: boolean;
-}) {
-  return (
-    <div className="dashboard-ticker" aria-label={items.map((item) => item.label).join(', ')}>
-      <div
-        className={'dashboard-ticker__track' + (reverse ? ' dashboard-ticker__track--reverse' : '')}
-        style={{ animationDuration: String(duration) + 's' }}
-        aria-hidden="true"
-      >
-        {[...items, ...items].map((item, index) => (
-          <span className={'dashboard-pill' + (tools ? ' dashboard-pill--tool' : '')} key={item.label + index}>
-            {item.src && <img src={item.src} alt="" data-dark-contrast={item.darkContrast || undefined} loading="lazy" />}
-            {item.label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function DashboardSkeleton() {
   return (
@@ -74,11 +51,10 @@ export const Home: React.FC = () => {
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const projectsRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), reduceMotion ? 0 : 650);
+    const timer = window.setTimeout(() => setReady(true), reduceMotion ? 0 : 250);
     return () => window.clearTimeout(timer);
   }, [reduceMotion]);
 
@@ -115,8 +91,8 @@ export const Home: React.FC = () => {
       <NavBar />
       <main className={'dashboard' + (ready ? ' dashboard--ready' : '') + (activeExperience !== null ? ' dashboard--experience-open' : '') + (hoveredProject ? ' dashboard--project-hovered' : '')}>
         <div className="dashboard__left">
-          <section ref={heroRef} className={'dashboard-hero' + (activeExperience !== null ? ' is-condensed' : '')} aria-label="Introduction">
-            <HeroPhysics containerRef={heroRef} active={ready} />
+          <section className={'dashboard-hero' + (activeExperience !== null ? ' is-condensed' : '')} aria-label="Introduction">
+            <HeroPhysics active={ready} />
             <h1><span className="dashboard-hero__typed dashboard-hero__typed--name">Germán Alvarez</span></h1>
             <p className="dashboard-hero__description" aria-hidden={activeExperience !== null}>
               I design and build data-heavy B2B SaaS and mobile-first products, from research and metrics to production code.
@@ -218,7 +194,7 @@ export const Home: React.FC = () => {
 
         <AnimatePresence>
           {!ready && (
-            <motion.div className="dashboard-loading" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.6, ease: 'easeOut' }}>
+            <motion.div className="dashboard-loading" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.36, ease: [.25, .8, .25, 1] }}>
               <DashboardSkeleton />
             </motion.div>
           )}
