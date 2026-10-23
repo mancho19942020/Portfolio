@@ -174,8 +174,10 @@ export const Home: React.FC = () => {
               >
                 <div className="dashboard-project__image">
                   <LoadingImage
+                    {...(project.coverImage ?? project.images[0])?.responsive}
                     src={project.coverImage?.src || project.images[0]?.src}
                     alt={project.coverImage?.alt || project.title}
+                    sizes="(max-width: 699px) 45vw, (max-width: 1023px) 30vw, 20vw"
                     wrapperClassName="dashboard-project__image-wrap"
                     className="dashboard-project__img"
                     loading={index < 2 ? 'eager' : 'lazy'}

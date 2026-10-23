@@ -10,6 +10,12 @@ export interface ProjectImage {
   src: string;
   alt: string;
   caption?: string;
+  responsive?: {
+    width: number;
+    height: number;
+    srcSet: string;
+    avifSrcSet: string;
+  };
 }
 
 export interface ProjectNarrativeChapter {

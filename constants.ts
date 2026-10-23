@@ -46,18 +46,10 @@ import roofDoorKnocking from './assets/projects/8020roof/02 new images/007.webp'
 import roofDataHealthOverview from './assets/projects/8020roof/02 new images/008.webp';
 import roofDataHealthDetails from './assets/projects/8020roof/02 new images/009.webp';
 import roofDetailTen from './assets/projects/8020roof/02 new images/010.webp';
-import phoenixCover from './assets/projects/phoenix/new images/000.webp';
-import phoenix01 from './assets/projects/phoenix/new images/001.webp';
-import phoenix02 from './assets/projects/phoenix/new images/002.webp';
-import phoenix03 from './assets/projects/phoenix/new images/003.webp';
-import phoenix04 from './assets/projects/phoenix/new images/004.webp';
-import phoenix05 from './assets/projects/phoenix/new images/005.webp';
-import phoenix06 from './assets/projects/phoenix/new images/006.webp';
-import phoenix07 from './assets/projects/phoenix/new images/007.webp';
-import phoenix08 from './assets/projects/phoenix/new images/008.webp';
-import phoenix09 from './assets/projects/phoenix/new images/009.webp';
-import phoenix10 from './assets/projects/phoenix/new images/010.webp';
-import phoenix11 from './assets/projects/phoenix/new images/011.webp';
+import {
+  phoenixCover, phoenix01, phoenix02, phoenix03, phoenix04, phoenix05, phoenix06,
+  phoenix07, phoenix08, phoenix09, phoenix10, phoenix11, phoenix12, phoenix13,
+} from './assets/projects/phoenix/images';
 
 export const PROJECTS: Project[] = [
   {
@@ -73,7 +65,7 @@ export const PROJECTS: Project[] = [
     tools: ["Figma", "Claude Code", "Nuxt 4", "Vue 3", "TypeScript", "Tailwind CSS v4", "shadcn-vue", "Playwright", "Vitest", "GitHub Actions"],
     tags: ["Design system", "Multi-brand", "Vibecoding", "Platform", "Accessibility"],
     thumbnailGradient: "from-emerald-950 to-zinc-900",
-    coverImage: { src: phoenixCover, alt: "Phoenix shared design system shown across four 8020 brands" },
+    coverImage: phoenixCover,
     previewImagePosition: "62% center",
     narrative: {
       introduction: {
@@ -110,17 +102,8 @@ export const PROJECTS: Project[] = [
       ]
     },
     images: [
-      { src: phoenix01, alt: "Phoenix design system overview and navigation" },
-      { src: phoenix02, alt: "Phoenix brand themes and shared color values" },
-      { src: phoenix03, alt: "Phoenix component catalog organized by purpose" },
-      { src: phoenix04, alt: "Phoenix DataTable component and usage guidance" },
-      { src: phoenix05, alt: "Phoenix responsive StatGrid component" },
-      { src: phoenix06, alt: "Phoenix StatTile in light and dark themes" },
-      { src: phoenix07, alt: "Phoenix button variants, sizes, and states" },
-      { src: phoenix08, alt: "Phoenix alert dialog in light and dark themes" },
-      { src: phoenix09, alt: "Phoenix dialog component and form example" },
-      { src: phoenix10, alt: "Phoenix WizardStepper navigation component" },
-      { src: phoenix11, alt: "Phoenix AppShell page structure" }
+      phoenix01, phoenix02, phoenix03, phoenix04, phoenix05, phoenix06, phoenix07,
+      phoenix08, phoenix09, phoenix10, phoenix11, phoenix12, phoenix13,
     ]
   },
   // 8020REI (Priority 1)

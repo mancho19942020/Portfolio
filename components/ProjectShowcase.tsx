@@ -56,8 +56,10 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ project, index
           <div className="showcase-media shrink-0 grow-0 basis-[30%] lg:shrink lg:grow lg:basis-3/5">
             {previewImage && (
               <LoadingImage
+                {...previewImage.responsive}
                 src={previewImage.src}
                 alt={previewImage.alt}
+                sizes="(min-width: 1024px) 60vw, 100vw"
                 wrapperClassName="h-full w-full"
                 className="h-full w-full object-cover"
                 style={{ objectPosition: project.previewImagePosition ?? 'center' }}

@@ -5,6 +5,7 @@ type LoadingState = 'loading' | 'loaded' | 'error';
 
 interface LoadingImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   wrapperClassName?: string;
+  avifSrcSet?: string;
 }
 
 export const LoadingImage: React.FC<LoadingImageProps> = ({
@@ -12,6 +13,7 @@ export const LoadingImage: React.FC<LoadingImageProps> = ({
   alt = '',
   className = '',
   wrapperClassName = '',
+  avifSrcSet,
   onLoad,
   onError,
   ...imageProps
@@ -40,21 +42,25 @@ export const LoadingImage: React.FC<LoadingImageProps> = ({
           Image unavailable
         </span>
       ) : null}
-      <img
-        {...imageProps}
-        ref={imageRef}
-        src={src}
-        alt={alt}
-        className={`${className} transition-opacity duration-500 ${state === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
-        onLoad={(event) => {
-          setState('loaded');
-          onLoad?.(event);
-        }}
-        onError={(event) => {
-          setState('error');
-          onError?.(event);
-        }}
-      />
+      <picture style={{ display: 'contents' }}>
+        {avifSrcSet ? <source type="image/avif" srcSet={avifSrcSet} sizes={imageProps.sizes} /> : null}
+        <img
+          decoding="async"
+          {...imageProps}
+          ref={imageRef}
+          src={src}
+          alt={alt}
+          className={`${className} transition-opacity duration-500 ${state === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+          onLoad={(event) => {
+            setState('loaded');
+            onLoad?.(event);
+          }}
+          onError={(event) => {
+            setState('error');
+            onError?.(event);
+          }}
+        />
+      </picture>
     </span>
   );
 };

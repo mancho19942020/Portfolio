@@ -39,8 +39,10 @@ const ProjectGalleryRail: React.FC<{
           aria-label={`Enlarge image ${index + 1} of ${images.length}: ${image.alt}`}
         >
           <LoadingImage
+            {...image.responsive}
             src={image.src}
             alt={image.alt}
+            sizes="(max-width: 699px) 328px, 50vw"
             wrapperClassName="project-gallery__image-wrap"
             className="project-gallery__image"
             loading={index === 0 ? 'eager' : 'lazy'}
@@ -415,8 +417,10 @@ export const ProjectDetail: React.FC = () => {
                   aria-label={`Open image ${i + 1} of ${project.images.length}`}
                 >
                   <LoadingImage
+                    {...image.responsive}
                     src={image.src}
                     alt={image.alt}
+                    sizes="(min-width: 1440px) 42vw, 45vw"
                     wrapperClassName="project-detail-aside__image-wrap"
                     className="project-detail-aside__preview"
                     loading={i === 0 ? 'eager' : 'lazy'}

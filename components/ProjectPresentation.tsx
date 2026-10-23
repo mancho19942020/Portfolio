@@ -64,8 +64,10 @@ const ImageButton: React.FC<{
       aria-label={`Open image: ${image.alt}`}
     >
       <LoadingImage
+        {...image.responsive}
         src={image.src}
         alt={image.alt}
+        sizes="(max-width: 767px) 100vw, 50vw"
         wrapperClassName="h-full w-full"
         className="h-full w-full object-contain"
         loading="lazy"
@@ -90,8 +92,10 @@ const buildSlides = (project: Project, story: PresentationStory): Slide[] => {
         <section className={`presentation-cover${project.id === '8020-roof' ? ' presentation-cover--roof' : ''}`}>
           {coverImage ? (
             <LoadingImage
+              {...coverImage.responsive}
               src={coverImage.src}
               alt=""
+              sizes="100vw"
               wrapperClassName="presentation-cover-image"
               className="presentation-cover-photo"
               loading="eager"
