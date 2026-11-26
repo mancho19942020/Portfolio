@@ -10,13 +10,13 @@ import { DraggableTicker as Ticker } from '../components/DraggableTicker';
 import { EXPERIENCE, PROJECTS, SKILLS } from '../constants';
 
 const projectOrder = [
+  'wenvue',
   '8020-roof',
   'phoenix',
+  'ask',
   'habi-funnels',
   '8020-metrics-hub',
   '8020-property-list',
-  '8020-buybox',
-  'freelance-1',
 ];
 
 const orderedProjects = PROJECTS
@@ -176,8 +176,10 @@ export const Home: React.FC = () => {
                   <LoadingImage
                     {...(project.coverImage ?? project.images[0])?.responsive}
                     src={project.coverImage?.src || project.images[0]?.src}
+                    compactSrc={project.coverImage?.compactSrc}
+                    compactSrcSet={project.coverImage?.compactSrcSet}
                     alt={project.coverImage?.alt || project.title}
-                    sizes="(max-width: 699px) 45vw, (max-width: 1023px) 30vw, 20vw"
+                    sizes="(max-width: 699px) 39vw, (max-width: 1023px) 194px, 15vw"
                     wrapperClassName="dashboard-project__image-wrap"
                     className="dashboard-project__img"
                     loading={index < 2 ? 'eager' : 'lazy'}

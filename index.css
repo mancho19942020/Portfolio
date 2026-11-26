@@ -397,6 +397,15 @@ html[data-theme='light'] .presentation-cover--roof .presentation-cover-image {
   background: #302e2e;
 }
 
+/* Match the editorial covers of the two new projects without grey letterboxing. */
+html .presentation-cover--wenvue .presentation-cover-image,
+html[data-theme='light'] .presentation-cover--wenvue .presentation-cover-image {
+  background: #1e1a17;
+}
+html .presentation-cover--ask .presentation-cover-image,
+html[data-theme='light'] .presentation-cover--ask .presentation-cover-image {
+  background: #0c101c;
+}
 .presentation-cover--roof .presentation-cover-photo {
   height: auto;
   max-height: 100%;
@@ -413,6 +422,10 @@ html[data-theme='light'] .presentation-cover--roof .presentation-cover-image {
 
 .presentation-cover--roof .presentation-cover-copy h1 > span {
   white-space: nowrap;
+}
+.presentation-cover--wenvue .presentation-cover-copy h1 > span,
+.presentation-cover--ask .presentation-cover-copy h1 > span {
+  white-space: normal;
 }
 
 .presentation-cover-copy {
@@ -810,6 +823,10 @@ html[data-theme='light'] .presentation-cover--roof .presentation-cover-image {
   .presentation-cover--roof .presentation-cover-image {
     height: auto;
     aspect-ratio: 4 / 3;
+  }
+  .presentation-cover--wenvue .presentation-cover-image,
+  .presentation-cover--ask .presentation-cover-image {
+    aspect-ratio: 1 / 1;
   }
 
   .presentation-cover--roof .presentation-cover-photo {
@@ -2662,4 +2679,34 @@ html[data-theme='dark'] .dashboard-pill--tool img[data-dark-contrast='true'] {
 }
 @media (prefers-reduced-motion: reduce) {
   .project-gallery__image { transition: none; }
+}
+
+/* Product tours preserve every pixel of the same 16:10 canvas on every card. */
+[data-feature-tour] .project-detail-aside__image-wrap,
+[data-feature-tour] .project-gallery__image-wrap {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}
+[data-feature-tour] .project-detail-aside__preview,
+[data-feature-tour] .project-gallery__image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  transform: none;
+}
+[data-feature-tour] .project-gallery__item {
+  height: auto;
+  background: var(--dash-surface);
+}
+.feature-tour__caption {
+  display: block;
+  padding: 11px 14px;
+  color: #b8b7be;
+  text-align: left;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
 }

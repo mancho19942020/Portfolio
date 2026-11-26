@@ -36,6 +36,14 @@ All content is sourced from `constants.ts` and typed in `types.ts`.
 - `EXPERIENCE` is the professional history list.
 - `SKILLS` is grouped expertise and tooling.
 
+## November 2026 selected-work refresh
+
+- `caseStudies2026.ts` supplies three typed projects through `constants.ts`: wenvue, Ask (Jev), and the combined investor decision experience. The home page's `projectOrder` is the curated list.
+- The wenvue feature tour uses real application screens in a green-accent dark theme, captured from isolated scripted demo/test states: three agents with different statuses, connected and manager-led maps, screen-region questions, floating approvals, multi-provider account settings, appearance, files beside agents, account usage, Mac health and completed-result review. Account examples are simulated; test-only provider labels are omitted. No live agent transcripts, personal accounts or production data are included.
+- Ask uses the actual UI rendered with isolated, fictional task, document and ownership records (no production connection or genuine employee records), captured in dark mode as a five-screen tour (search, tasks, source evidence, ownership, uncertainty). Both galleries use 3200 × 2000 lossless originals for the lightbox and 640/1280/1920-pixel previews for consistent 16:10 uncropped frames. Both new cover images are generated studio device mockups based on the real dark-mode screenshots; the gallery itself is real UI imagery. The built-in image generation prompts used a graphite laptop, moss-green studio light, green interface accent and a charcoal slab for wenvue, and a titanium laptop, midnight blue/violet rim light and a slate plinth for Ask, with the real interface as reference and no external text. Each also has a compact square reframe for narrow project cards and the presentation cover, maintaining a complete display area. The approved covers also have size-matched responsive WebP previews to improve their appearance at menu-card sizes.
+- The merged investor case retains the property-view URL; the former BuyBox detail and presentation URLs redirect to it. NowApp is unlisted, but its original detail and presentation remain accessible.
+- Metrics in the merged case are separated: property-experience outcomes were observed; BuyBox numbers are targets only. wenvue and Ask describe delivery evidence without claiming adoption or business-impact metrics.
+
 ## Pages
 ### Home (`pages/Home.tsx`)
 Sections:

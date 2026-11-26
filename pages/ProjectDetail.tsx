@@ -27,7 +27,8 @@ const ProjectGalleryRail: React.FC<{
   images: ProjectImage[];
   onOpen: (index: number) => void;
   label: string;
-}> = ({ images, onOpen, label }) => (
+  showCaptions?: boolean;
+}> = ({ images, onOpen, label, showCaptions }) => (
   <section className="project-gallery" aria-label={label}>
     <div className="project-gallery__rail no-scrollbar" data-lenis-prevent>
       {images.map((image, index) => (
@@ -48,6 +49,7 @@ const ProjectGalleryRail: React.FC<{
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchPriority={index === 0 ? 'high' : 'auto'}
           />
+          {showCaptions && image.caption && <span className="feature-tour__caption">{image.caption}</span>}
         </button>
       ))}
     </div>
@@ -190,10 +192,13 @@ export const ProjectDetail: React.FC = () => {
   const project = PROJECTS.find((p) => p.id === id);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  if (id === '8020-buybox') return <Navigate to="/project/8020-property-list" replace />;
+
   if (!project) {
     return <Navigate to="/" replace />;
   }
 
+  const isFeatureTour = project.id === 'wenvue' || project.id === 'ask';
   const isCaseStudy = project.category === 'Freelance';
   const categoryLabel = isCaseStudy ? 'UX/UI case study' : project.category;
   const showNowAppResearch = project.id === 'freelance-1';
@@ -208,7 +213,7 @@ export const ProjectDetail: React.FC = () => {
   };
 
   return (
-    <div className="project-detail-page min-h-screen text-zinc-100 selection:bg-zinc-700 selection:text-white">
+    <div data-feature-tour={isFeatureTour || undefined} className="project-detail-page min-h-screen text-zinc-100 selection:bg-zinc-700 selection:text-white">
       <NavBar />
 
       <main className="project-detail-main">
@@ -277,7 +282,7 @@ export const ProjectDetail: React.FC = () => {
               </div>
             </motion.div>
 
-            <ProjectGalleryRail images={project.images} onOpen={setLightboxIndex} label="Project images" />
+            <ProjectGalleryRail showCaptions={isFeatureTour} images={project.images} onOpen={setLightboxIndex} label="Project images" />
 
             {/* Card 2: Role, title, responsibility cards, duration, tools */}
             <motion.div {...sectionMotion} className={`${CARD} project-detail-card`}>
@@ -396,7 +401,7 @@ export const ProjectDetail: React.FC = () => {
               </div>
             </motion.div>
 
-            <ProjectGalleryRail images={project.images} onOpen={setLightboxIndex} label="Project images after the case narrative" />
+            <ProjectGalleryRail showCaptions={isFeatureTour} images={project.images} onOpen={setLightboxIndex} label="Project images after the case narrative" />
           </div>
 
           {/* RIGHT COLUMN, sticky image panel */}
@@ -426,6 +431,7 @@ export const ProjectDetail: React.FC = () => {
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchPriority={i === 0 ? 'high' : 'auto'}
                   />
+                  {isFeatureTour && image.caption && <span className="feature-tour__caption">{image.caption}</span>}
                 </button>
               ))}
             </div>

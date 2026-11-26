@@ -6,6 +6,8 @@ type LoadingState = 'loading' | 'loaded' | 'error';
 interface LoadingImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   wrapperClassName?: string;
   avifSrcSet?: string;
+  compactSrc?: string;
+  compactSrcSet?: string;
 }
 
 export const LoadingImage: React.FC<LoadingImageProps> = ({
@@ -14,6 +16,8 @@ export const LoadingImage: React.FC<LoadingImageProps> = ({
   className = '',
   wrapperClassName = '',
   avifSrcSet,
+  compactSrc,
+  compactSrcSet,
   onLoad,
   onError,
   ...imageProps
@@ -27,7 +31,7 @@ export const LoadingImage: React.FC<LoadingImageProps> = ({
     if (image?.complete) {
       setState(image.naturalWidth > 0 ? 'loaded' : 'error');
     }
-  }, [src]);
+  }, [src, compactSrc]);
 
   return (
     <span
@@ -43,6 +47,7 @@ export const LoadingImage: React.FC<LoadingImageProps> = ({
         </span>
       ) : null}
       <picture style={{ display: 'contents' }}>
+        {compactSrc ? <source media="(max-width: 1899px)" srcSet={compactSrcSet ?? compactSrc} sizes={compactSrcSet ? imageProps.sizes : undefined} /> : null}
         {avifSrcSet ? <source type="image/avif" srcSet={avifSrcSet} sizes={imageProps.sizes} /> : null}
         <img
           decoding="async"

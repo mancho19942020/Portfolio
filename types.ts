@@ -10,11 +10,14 @@ export interface ProjectImage {
   src: string;
   alt: string;
   caption?: string;
+  /** Art-directed cover for compact cards and the split presentation layout. */
+  compactSrc?: string;
+  compactSrcSet?: string;
   responsive?: {
     width: number;
     height: number;
     srcSet: string;
-    avifSrcSet: string;
+    avifSrcSet?: string;
   };
 }
 
@@ -62,7 +65,7 @@ export interface Project {
   showcaseTitle?: string;
   showcasePreview?: string;
   subtitle: string;
-  category: '8020REI' | '8020IQ' | 'Habi' | 'Freelance';
+  category: '8020REI' | '8020IQ' | 'Habi' | 'Freelance' | 'Independent';
   type: string;
   role: string;
   duration: string;

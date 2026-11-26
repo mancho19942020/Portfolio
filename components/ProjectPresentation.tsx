@@ -89,11 +89,11 @@ const buildSlides = (project: Project, story: PresentationStory): Slide[] => {
     {
       title: coverTitle,
       render: () => (
-        <section className={`presentation-cover${project.id === '8020-roof' ? ' presentation-cover--roof' : ''}`}>
+        <section className={`presentation-cover${project.id === '8020-roof' ? ' presentation-cover--roof' : ['wenvue', 'ask'].includes(project.id) ? ' presentation-cover--roof presentation-cover--' + project.id : ''}`}>
           {coverImage ? (
             <LoadingImage
-              {...coverImage.responsive}
-              src={coverImage.src}
+              {...(coverImage.compactSrc ? undefined : coverImage.responsive)}
+              src={coverImage.compactSrc ?? coverImage.src}
               alt=""
               sizes="100vw"
               wrapperClassName="presentation-cover-image"
@@ -375,6 +375,7 @@ export const ProjectPresentation: React.FC = () => {
   const project = PROJECTS.find((candidate) => candidate.id === id);
   const story = id ? PRESENTATION_STORIES[id] : undefined;
 
+  if (id === '8020-buybox') return <Navigate to="/project/8020-property-list/presentation" replace />;
   if (!project || !story) return <Navigate to="/" replace />;
   return <PresentationDeck key={project.id} project={project} story={story} />;
 };
