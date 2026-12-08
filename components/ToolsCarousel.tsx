@@ -17,6 +17,7 @@ const LOGO_FILES = import.meta.glob('../assets/logos/tools/*.{svg,png}', {
 }) as Record<string, string>;
 
 const TOOL_LOGOS: ToolLogoItem[] = [
+  { label: 'Wenvue', file: 'wenvue.svg', darkContrast: true },
   { label: 'Claude Code', file: 'claude-code.svg', darkContrast: true },
   { label: 'ChatGPT', file: 'chatgpt.svg', darkContrast: true },
   { label: 'Codex', file: 'codex.svg', darkContrast: true },

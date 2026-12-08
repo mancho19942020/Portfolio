@@ -1,0 +1,29 @@
+/* Approved dashboard motion: measured card surfaces deal into existing slots. */
+.dashboard[data-opening-preview] .dashboard-hero__typed {animation:none;}
+.dashboard[data-dashboard-opening] :is(.dashboard-hero,.dashboard-experience__card,.dashboard-skills,.dashboard-project) {opacity:0!important;pointer-events:none;}
+/* Keep the real panel opaque underneath the replica. Fading both layers at
+   once caused a visible luminance dip after the card already landed. */
+.dashboard[data-dashboard-opening] [data-opening-landed='true'] {opacity:1!important;pointer-events:auto;transition:none!important;}
+.dashboard[data-dashboard-opening] :is(.dashboard-project__image-wrap,.dashboard-opening-face-wrap) img {transition:none!important;}
+.dashboard-opening-stage {position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;contain:layout paint style;}
+.dashboard-opening-card {
+  position:absolute;overflow:hidden;transform-origin:center;background:var(--dash-surface);
+  outline:1px solid var(--dash-pill-line);outline-offset:-1px;box-shadow:0 5px 15px rgb(0 0 0 / .12),0 1px 2px rgb(0 0 0 / .1);
+  will-change:transform,opacity;pointer-events:none;
+}
+html[data-theme='dark'] .dashboard-opening-card {outline-color:var(--review-control-line);box-shadow:0 6px 17px rgb(0 0 0 / .34),0 1px 2px rgb(0 0 0 / .28);}
+.dashboard-opening-skeleton {position:absolute;inset:0;padding:9% 8%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;}
+.dashboard-opening-skeleton i {display:block;width:44%;height:8%;border-radius:999px;background:linear-gradient(105deg,var(--dash-line) 12%,var(--dash-pill-line) 47%,var(--dash-line) 82%);background-size:240% 100%;animation:dashboard-opening-shimmer 1s ease-in-out infinite;}
+.dashboard-opening-skeleton i:nth-child(2) {width:82%;height:5%;}
+.dashboard-opening-skeleton i:nth-child(3) {align-self:flex-end;width:48%;height:7%;}
+@keyframes dashboard-opening-shimmer {from{background-position:120% 0;}to{background-position:-120% 0;}}
+.dashboard-opening-face-wrap {position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.dashboard[data-dashboard-opening] .dashboard-opening-card .dashboard-opening-face {width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;opacity:1!important;pointer-events:none!important;flex:none!important;margin:0!important;transition:none!important;}
+/* The phone gets a separate bottom row for the smaller resting shapes, so the title stays clean. */
+@media(max-width:699px){
+  html[data-portfolio-review='blue'] .dashboard[data-opening-preview] .dashboard-hero:not(.is-condensed){min-height:340px;}
+  html[data-portfolio-review='blue'] .dashboard[data-opening-preview] .dashboard-hero__physics{height:340px;}
+  html[data-portfolio-review='blue'] .dashboard[data-opening-preview] .dashboard-hero__description{top:50%;}
+  html[data-portfolio-review='blue'] .dashboard[data-opening-preview] .dashboard-hero__role{bottom:76px;}
+}
+@media(prefers-reduced-motion:reduce){.dashboard[data-dashboard-opening] :is(.dashboard-hero,.dashboard-experience__card,.dashboard-skills,.dashboard-project){opacity:1!important;pointer-events:auto;}.dashboard-opening-stage{display:none!important;}}

@@ -1,4 +1,7 @@
 import { useEffect, useRef } from 'react';
+import { Ban } from 'lucide-react';
+import { initialShapeXs } from './heroMotionGeometry';
+import { usePhoneTilt } from './usePhoneTilt';
 import { useReducedMotion } from 'framer-motion';
 import type { Body as PhysicsBody, Vector } from 'matter-js';
 import {heroFillGeometry,heroDropX,heroStaticPosition,MAX_EXTRA_SHAPES,SHAPES_PER_PRESS} from './heroFillGeometry';
@@ -6,16 +9,17 @@ import {heroFillGeometry,heroDropX,heroStaticPosition,MAX_EXTRA_SHAPES,SHAPES_PE
 type HeroPhysicsProps = {
   active: boolean;
   interactive?: boolean;
+  openingPreview?: boolean;
 };
 
-const sizeFor = () => {
+const sizeFor = (preview = false) => {
   const width = window.innerWidth;
-  return width < 700 ? Math.min(96, width * 0.25) : Math.max(76, Math.min(112, width * 0.075));
+  return width < 700 ? (preview ? Math.min(64, width * .18) : Math.min(96, width * 0.25)) : Math.max(76, Math.min(112, width * 0.075));
 };
 
 const FULL_HOLD_MS = 2000;
 
-export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
+export function HeroPhysics({ active, interactive = false, openingPreview = false }: HeroPhysicsProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const asteriskRef = useRef<SVGSVGElement>(null);
   const squareRef = useRef<SVGSVGElement>(null);
@@ -23,11 +27,13 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
   const extraRefs = useRef<(SVGSVGElement | null)[]>([]);
   const releaseRef = useRef<(() => void) | null>(null);
   const pendingRef = useRef(0);
+  const reduceMotion = useReducedMotion();
+  const tilt = usePhoneTilt(openingPreview, active, reduceMotion, stageRef);
   const release = () => {
+    tilt.requestIfNeeded();
     if (releaseRef.current) releaseRef.current();
     else pendingRef.current = Math.min(MAX_EXTRA_SHAPES, pendingRef.current + 1);
   };
-  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!active) return;
@@ -46,9 +52,15 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
     let resetTimer: number | undefined;
     let width = container.clientWidth;
     let height = container.clientHeight;
-    let size = sizeFor();
+    let size = sizeFor(openingPreview);
     let fill = heroFillGeometry(width,height,size);
     let disposed = false;
+    const initialXs = () => {
+      if (!openingPreview) return [width*.22,width*.48,width*.74];
+      const role=pointerContainer.querySelector('.dashboard-hero__typed--role');
+      const left=role ? role.getBoundingClientRect().left-container.getBoundingClientRect().left : undefined;
+      return initialShapeXs(width,size,left,window.innerWidth<700);
+    };
     const readout = () => { container.dataset.fillCount=String(extraCount); container.dataset.fillCapacity=String(fill.capacity); };
     const hideExtra = (node:SVGSVGElement) => { node.style.opacity='0'; delete node.dataset.active; };
     const cancelReset = () => { if(resetTimer!==undefined) window.clearTimeout(resetTimer); resetTimer=undefined; };
@@ -83,12 +95,13 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
       const rest = () => {
         width = container.clientWidth;
         height = container.clientHeight;
-        size = sizeFor();
+        size = sizeFor(openingPreview);
         fill=heroFillGeometry(width,height,size);
         setNodeSizes();
-        draw(asteriskNode, width * 0.22, height - size * 0.48, -0.12);
-        draw(squareNode, width * 0.48, height - size * 0.38, 0.14);
-        draw(circleNode, width * 0.74, height - size * 0.38, 0);
+        const xs=initialXs();
+        draw(asteriskNode, xs[0], height - size * 0.48, -0.12);
+        draw(squareNode, xs[1], height - size * 0.38, 0.14);
+        draw(circleNode, xs[2], height - size * 0.38, 0);
         extras.slice(0, extraCount).forEach((node, i) => {
           const p=heroStaticPosition(i,width,height,fill.dimension,Math.max(extraCount,fill.capacity));
           draw(node,p.x,p.y,p.angle,fill.dimension);
@@ -133,15 +146,16 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
         frictionAir: 0.025,
       });
 
+      const xs=initialXs();
       const shapes: PhysicsBody[] = [
-        makeAsterisk(width * 0.22, -size * 0.35),
-        Bodies.rectangle(width * 0.48, -size * 0.85, size * 0.74, size * 0.74, {
+        makeAsterisk(xs[0], -size * 0.35),
+        Bodies.rectangle(xs[1], -size * 0.85, size * 0.74, size * 0.74, {
           chamfer: { radius: size * 0.015 },
           restitution: 0.12,
           friction: 0.64,
           frictionAir: 0.028,
         }),
-        Bodies.circle(width * 0.74, -size * 1.35, size * 0.38, {
+        Bodies.circle(xs[2], -size * 1.35, size * 0.38, {
           restitution: 0.14,
           friction: 0.56,
           frictionAir: 0.03,
@@ -192,8 +206,9 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
         Composite.remove(engine.world,shapes.splice(3));
         extras.forEach(hideExtra);
         extraCount=0;readout();
+        const positions=initialXs();
         shapes.forEach((body,index)=>{
-          Body.setPosition(body,{x:width*[.22,.48,.74][index],y:-size*(.35+index*.5)});
+          Body.setPosition(body,{x:positions[index],y:-size*(.35+index*.5)});
           Body.setVelocity(body,{x:0,y:0});
           Body.setAngle(body,index===0?-.18:index===1?.15:0);
           Body.setAngularVelocity(body,index===0?.012:index===1?-.009:0);
@@ -242,7 +257,7 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
         const heightDelta = nextHeight - height;
         width = nextWidth;
         height = nextHeight;
-        const nextSize = sizeFor();
+        const nextSize = sizeFor(openingPreview);
         const nextFill=heroFillGeometry(width,height,nextSize);
         if(Math.abs(nextSize-size)>1 || Math.abs(nextFill.dimension-fill.dimension)>1) {
           shapes.forEach((shape,index)=>{const ratio=index<3?nextSize/size:nextFill.dimension/fill.dimension;Body.scale(shape,ratio,ratio);});
@@ -253,7 +268,8 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
         size=nextSize;fill=nextFill;setNodeSizes();readout();
         shapes.forEach((shape,index)=>{
           const horizontalMargin=interactive?(index<3?size:fill.dimension)*.59:size*.72;
-          const x=Math.max(horizontalMargin,Math.min(width-horizontalMargin,shape.position.x*widthRatio));
+          const preferred=openingPreview && extraCount===0 && !tilt.gravity.current && index<3 ? initialXs()[index] : shape.position.x*widthRatio;
+          const x=Math.max(horizontalMargin,Math.min(width-horizontalMargin,preferred));
           const bottomExtent=shape.bounds.max.y-shape.position.y;
           const y=Math.min(height-bottomExtent,shape.position.y+heightDelta);
           if(x!==shape.position.x || y!==shape.position.y)Body.setPosition(shape,{x,y});
@@ -289,6 +305,12 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
               y: pusher.position.y + deltaY * scale,
             }, true);
             if (distance > 0.5) shapes.forEach((shape) => Sleeping.set(shape, false));
+          }
+          if(openingPreview){
+            const targetGravity=tilt.gravity.current??{x:0,y:.92};
+            const dx=(targetGravity.x-engine.gravity.x)*.14,dy=(targetGravity.y-engine.gravity.y)*.14;
+            if(Math.abs(dx)+Math.abs(dy)>.004)shapes.forEach(shape=>Sleeping.set(shape,false));
+            engine.gravity.x+=dx;engine.gravity.y+=dy;
           }
           Engine.update(engine, step);
           accumulator -= step;
@@ -332,7 +354,7 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
       };
     });
     return () => { releaseRef.current = null; cleanup(); };
-  }, [active, reduceMotion, interactive]);
+  }, [active, reduceMotion, interactive, openingPreview, tilt.gravity]);
 
   return (
     <>
@@ -358,7 +380,7 @@ export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
         </svg>
       ))}
     </div>
-    {interactive && <button type="button" className="dashboard-hero__release" onClick={release} disabled={!active} title="Release another shape">Do not press</button>}
+    {interactive && <button type="button" className="dashboard-hero__release" onClick={release} disabled={!active} title="Release another shape"><Ban size={14} strokeWidth={1.8} aria-hidden="true" />Do not press</button>}
     </>
   );
 }

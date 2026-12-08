@@ -112,3 +112,22 @@ html[data-portfolio-review='blue'] .dashboard-hero.is-condensed .dashboard-hero_
 /* The fill pool is inert until an individual extra shape is released. */
 html[data-portfolio-review='blue'] .dashboard-hero__shape--extra{visibility:hidden;will-change:auto;}
 html[data-portfolio-review='blue'] .dashboard-hero__shape--extra[data-active='true']{visibility:visible;will-change:transform;}
+
+/* The accordion header is its single accessible button. Its 56px descendant
+   is anchored to the CARD, not the scrollable details, so the bottom chevron
+   remains part of that button even when the header and details separate. */
+html[data-portfolio-review='blue'] .dashboard-experience__trigger {position:static;overflow:visible;}
+html[data-portfolio-review='blue'] .dashboard-experience__toggle-hit {
+  position:absolute;right:0;bottom:0;z-index:3;width:56px;height:min(56px,100%);min-height:44px;
+  display:grid;place-items:center;cursor:pointer;pointer-events:auto;border-radius:16px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+html[data-portfolio-review='blue'] .dashboard-experience__toggle-hit .dashboard-experience__chevron {
+  position:static;pointer-events:none;transition:transform .32s var(--dash-ease),color .2s ease;
+}
+html[data-portfolio-review='blue'] .dashboard-experience__toggle-hit:hover {color:var(--accent-strong);}
+html[data-portfolio-review='blue'] .dashboard-experience__trigger:focus-visible .dashboard-experience__toggle-hit {outline:2px solid var(--accent-strong);outline-offset:-5px;}
+/* Reserve room for the hit area rather than placing it over the last line. */
+html[data-portfolio-review='blue'] .dashboard-experience__card.is-expanded .dashboard-experience__details {margin-bottom:54px;}
+html[data-portfolio-review='blue'] .dashboard-hero__release {gap:6px;}
+html[data-portfolio-review='blue'] .dashboard-hero__release svg {flex:none;}

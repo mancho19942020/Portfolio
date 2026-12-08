@@ -1,5 +1,5 @@
 import { APPROVED_PORTFOLIO } from '../portfolioRelease';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
@@ -13,6 +13,12 @@ import { EXPERIENCE, PROJECTS, SKILLS } from '../constants';
 import { getPortfolioProposal } from '../portfolioProposal';
 import { getCaseStory } from '../portfolioStory';
 import '../components/home-review-v4.css';
+import '../components/home-opening-preview.css';
+import { playDashboardOpening } from '../components/dashboardOpening';
+
+// The approved entrance and mobile gravity experience runs in both development and production.
+const OPENING_ENABLED = APPROVED_PORTFOLIO;
+let dashboardOpeningPlayed = false;
 
 // Review-only copy, distilled from the documented case outcomes.
 const reviewExperience: Record<string, string[]> = {
@@ -48,7 +54,7 @@ const projectOrder = [
 
 // Put design, collaboration and implementation tools first. Every tool remains
 // available through the responsive overflow action, without repeating rows.
-const toolPriority = ['Figma', 'Claude Code', 'Codex', 'Photoshop', 'ChatGPT', 'Asana', 'GitHub', 'React', 'Next.js', 'BigQuery', 'Illustrator', 'Jira'];
+const toolPriority = ['Wenvue', 'Figma', 'Claude Code', 'Codex', 'Photoshop', 'ChatGPT', 'Asana', 'GitHub', 'React', 'Next.js', 'BigQuery', 'Illustrator', 'Jira'];
 const reviewTools = [...resolvedLogos].sort((a,b)=>{
   const rank=(label:string)=>{const n=toolPriority.indexOf(label);return n<0?toolPriority.length:n;};
   return rank(a.label)-rank(b.label);
@@ -95,12 +101,22 @@ function DashboardSkeleton() {
 
 export const Home: React.FC = () => {
   const [activeExperience, setActiveExperience] = useState<number | null>(null);
+  const toggleExperience = (index:number) => setActiveExperience(current => current === index ? null : index);
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const projectsRef = useRef<HTMLDivElement>(null);
+  const dashboardRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const [openingPending, setOpeningPending] = useState(() => OPENING_ENABLED && !dashboardOpeningPlayed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useLayoutEffect(() => {
+    if (!OPENING_ENABLED) return;
+    const finish = () => { dashboardOpeningPlayed = true; setOpeningPending(false); setReady(true); };
+    if (!openingPending || reduceMotion || !dashboardRef.current) { finish(); return; }
+    return playDashboardOpening(dashboardRef.current, finish);
+  }, [openingPending, reduceMotion]);
 
   useEffect(() => {
+    if (OPENING_ENABLED) return;
     const timer = window.setTimeout(() => setReady(true), reduceMotion ? 0 : 250);
     return () => window.clearTimeout(timer);
   }, [reduceMotion]);
@@ -139,10 +155,10 @@ export const Home: React.FC = () => {
   return (
     <div className="dashboard-page">
       <NavBar />
-      <main className={'dashboard' + (ready ? ' dashboard--ready' : '') + (activeExperience !== null ? ' dashboard--experience-open' : '') + (hoveredProject ? ' dashboard--project-hovered' : '')}>
+      <main ref={dashboardRef} data-opening-preview={OPENING_ENABLED || undefined} data-dashboard-opening={openingPending ? 'pending' : undefined} className={'dashboard' + (ready ? ' dashboard--ready' : '') + (activeExperience !== null ? ' dashboard--experience-open' : '') + (hoveredProject ? ' dashboard--project-hovered' : '')}>
         <div className="dashboard__left">
           <section className={'dashboard-hero' + (activeExperience !== null ? ' is-condensed' : '')} aria-label="Introduction">
-            <HeroPhysics active={ready} interactive={APPROVED_PORTFOLIO} />
+            <HeroPhysics active={ready} interactive={APPROVED_PORTFOLIO} openingPreview={OPENING_ENABLED} />
             <h1><span className="dashboard-hero__typed dashboard-hero__typed--name">Germán Alvarez</span></h1>
             <p className="dashboard-hero__description" aria-hidden={activeExperience !== null}>
               I design and build data-heavy B2B SaaS and mobile-first products, from research and metrics to production code.
@@ -160,13 +176,14 @@ export const Home: React.FC = () => {
                   <article
                     key={experience.company}
                     className={'dashboard-experience__card' + (expanded ? ' is-expanded' : '') + (condensed ? ' is-condensed' : '')}
-                    onClick={() => setActiveExperience(expanded ? null : index)}
+                    onClick={() => toggleExperience(index)}
                   >
                     <button
                       type="button"
                       className="dashboard-experience__trigger"
                       aria-expanded={expanded}
                       aria-controls={detailsId}
+                      onClick={(event) => { event.stopPropagation(); toggleExperience(index); }}
                     >
                       <span className="dashboard-experience__heading">
                         <strong>{APPROVED_PORTFOLIO && experience.company === 'Rd Studio' ? 'RD Studio' : experience.company}</strong>
@@ -174,6 +191,9 @@ export const Home: React.FC = () => {
                       </span>
                       <span className="dashboard-experience__subline" aria-hidden={condensed && !APPROVED_PORTFOLIO}>
                         <span>{experience.location || 'On-site · Bogotá'}</span>
+                      </span>
+                      <span className="dashboard-experience__toggle-hit" aria-hidden="true">
+                        <ChevronDown size={16} className={'dashboard-experience__chevron' + (expanded ? ' is-expanded' : '')} />
                       </span>
                     </button>
                     <div id={detailsId} className="dashboard-experience__details" aria-hidden={!expanded} tabIndex={APPROVED_PORTFOLIO && expanded ? 0 : undefined}
@@ -183,7 +203,6 @@ export const Home: React.FC = () => {
                         {(APPROVED_PORTFOLIO ? reviewExperience[experience.company] ?? experience.description : experience.description).map((detail) => <li key={detail}>{detail}</li>)}
                       </ul>
                     </div>
-                    <ChevronDown size={15} className={'dashboard-experience__chevron' + (expanded ? ' is-expanded' : '')} aria-hidden="true" />
                   </article>
                 );
               })}
@@ -261,7 +280,7 @@ export const Home: React.FC = () => {
         </section>
 
         <AnimatePresence>
-          {!ready && (
+          {!ready && !OPENING_ENABLED && (
             <motion.div className="dashboard-loading" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.36, ease: [.25, .8, .25, 1] }}>
               <DashboardSkeleton />
             </motion.div>
