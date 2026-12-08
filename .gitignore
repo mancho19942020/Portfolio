@@ -26,3 +26,11 @@ dist-ssr
 # Local-only working artifacts
 CV document/
 assets/docs/positioning-guide.md
+
+# Private portfolio review, provenance, source images and scratch artifacts
+/design-evidence/
+/CONTINUIDAD.md
+/MIGRACION-DE-PROYECTOS.md
+/output/
+/tmp/
+/assets/projects/portfolio-proposal/manifest.json

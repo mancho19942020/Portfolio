@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
     id: "8020-roof",
     title: "8020ROOF",
     showcaseTitle: "New Vertical, New Methodology, New Technology",
-    showcasePreview: "We turned a manual roofing-list operation into a self-serve platform, retiring the Excel handoff in six weeks. The work combined product design, shared components, and a practical AI-assisted build process.",
+    showcasePreview: "We turned manual roofing-list delivery into a live self-serve platform in six weeks. The work combined product design, shared components, and AI-assisted development.",
     subtitle: "Property intelligence and a marketing pipeline for the roofing vertical",
     category: "8020REI",
     type: "Multi-tenant B2B SaaS, zero-to-one build",
@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
         company: "8020REI",
         industry: "PropTech SaaS",
         year: "2026",
-        summary: "A multi-client SaaS that turns a 100M+ row property database into ready-to-use roofing marketing lists. Operators can target properties, create a Buy Box, and run a five-stage pipeline for direct mail, cold calls, and SMS. It replaces weeks of spreadsheet work with a self-serve platform."
+        summary: "A multi-client SaaS that turns a 100M+ row property database into ready-to-use roofing marketing lists. Operators can target properties, create a Buy Box, and run a five-stage pipeline for direct mail, cold calls, and SMS. It provides a self-serve alternative to manual spreadsheet delivery."
       },
       role: {
         title: "Senior product designer & builder",
@@ -144,14 +144,14 @@ export const PROJECTS: Project[] = [
           "Interviewed prospective roofing clients and aligned the product model with the product director and builders.",
           "Designed and iterated property intelligence, Buy Boxes, fulfillment, and the door-knocking beta.",
           "Built production UI with AI-assisted development and a shared component library.",
-          "Tested the workflow with two pilot clients, refined it from feedback, and supported launch."
+          "Tested the workflow with clients, refined it from feedback, and supported launch."
         ],
-        collaborators: ["Product director", "Engineering and QA", "Prospective clients", "Pilot clients"]
+        collaborators: ["Product director", "Engineering and QA", "Prospective clients", "Client testers"]
       },
       challenge: {
         summary: "8020REI had a working data business for investor list generation, but the roofing vertical still ran by hand. One person assembled, scored, and split Excel files for each client. The business needed to prove it could launch a second vertical without expanding the engineering team.",
         painPoints: [
-          "Two pilot clients still receiving marketing lists as manual Excel exports",
+          "Roofing clients receiving marketing lists as manual Excel exports",
           "Manual scoring and channel splitting on every monthly cycle",
           "No platform path for scaling the roofing vertical without new hires",
           "100M+ property records to expose without exposing the underlying complexity",
@@ -179,9 +179,10 @@ export const PROJECTS: Project[] = [
         "Used Claude Code as a development teammate to ship UI flows, admin tooling, and reusable components"
       ],
       outcome: [
-        "Two pilot clients live in production",
-        "Excel-based monthly list delivery retired for the roofing vertical inside six weeks of active development",
-        "Five-stage monthly fulfillment pipeline averaging about 10K direct-mail, 5K cold-call, and 2K SMS records",
+        "Designed and launched a self-serve property marketing platform for clients in six weeks of active development",
+        "Connected property targeting to a five-stage fulfillment pipeline for direct mail, cold calls and SMS",
+        "The platform remains live and is used by internal and external clients",
+        "Source-data quality limited broader adoption; data engineering is working on improvements",
         "Proved a three-person cross-functional team could ship production data software",
         "Playbook for the next vertical written along the way"
       ],
@@ -190,10 +191,10 @@ export const PROJECTS: Project[] = [
           label: "Act 01",
           title: "Roofing was served by hand",
           paragraphs: [
-            "8020REI had a working data business for real-estate investors, but roofing was still a manual process. Two pilot clients received a monthly Excel export that someone assembled, scored, and split by hand. The goal was a product clients could use directly."
+            "8020REI had a working data business for real-estate investors, but roofing was still a manual process. Roofing clients received monthly Excel exports assembled, scored and split by hand. The goal was a product clients could use directly."
           ],
           highlights: [
-            "Two pilot clients on manual Excel exports",
+            "Manual Excel exports for roofing clients",
             "No path to scale roofing without new hires",
             "Replace the service workflow with a self-service product"
           ]
@@ -236,14 +237,14 @@ export const PROJECTS: Project[] = [
         },
         {
           label: "Act 05",
-          title: "Two clients live, the Excel handoff retired",
+          title: "From a manual service to a live product in six weeks",
           paragraphs: [
-            "The platform launched with two clients already using it, and the manual spreadsheet process was retired. It showed that a three-person cross-functional team could build production data software while documenting a playbook for the next vertical."
+            "The team launched a self-serve platform in six weeks and brought the roofing workflow into a product clients could use directly. It demonstrated that a small cross-functional team could deliver production data software. Source-data quality limited broader adoption; the platform remains live for internal and external clients while data engineering works on improvements."
           ],
           highlights: [
-            "Two pilot clients in production",
-            "Spreadsheet handoff replaced by self-serve fulfillment",
-            "Proof: a small team can ship production SaaS"
+            "Six weeks from active development to production",
+            "Self-serve fulfillment for internal and external clients",
+            "Broader adoption depends on improved source-data quality"
           ]
         }
       ]
@@ -908,7 +909,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Lead discovery, client research, design, implementation, and measurement across data-heavy B2B SaaS products",
       "Work with clients, Customer Success, Product, Data, and Engineering to turn operational needs into usable workflows",
       "Designed and built Metrics Hub, connecting six data sources and exposing an issue that blocked client mailings",
-      "Helped launch 8020ROOF as a self-serve product after researching the roofing market and testing with pilot clients",
+      "Helped launch 8020ROOF as a self-serve product in six weeks after market research and client testing",
       "Co-built Phoenix so four brands share a consistent design and code foundation, with accessible patterns and fewer duplicate components",
       "Across the property experience, daily active users rose 50%, positive in-product CSAT exceeded 70%, and reported issues fell about 80%"
     ]

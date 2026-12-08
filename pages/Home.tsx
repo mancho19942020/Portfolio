@@ -1,3 +1,4 @@
+import { APPROVED_PORTFOLIO } from '../portfolioRelease';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -7,7 +8,33 @@ import { LoadingImage } from '../components/LoadingImage';
 import { HeroPhysics } from '../components/HeroPhysics';
 import { resolvedLogos } from '../components/ToolsCarousel';
 import { DraggableTicker as Ticker } from '../components/DraggableTicker';
+import { ResponsivePills } from '../components/ResponsivePills';
 import { EXPERIENCE, PROJECTS, SKILLS } from '../constants';
+import { getPortfolioProposal } from '../portfolioProposal';
+import { getCaseStory } from '../portfolioStory';
+import '../components/home-review-v4.css';
+
+// Review-only copy, distilled from the documented case outcomes.
+const reviewExperience: Record<string, string[]> = {
+  '8020REI': [
+    'Lead discovery, research, design, implementation and measurement with clients and cross-functional teams.',
+    'Built Metrics Hub with 140+ widget types and 9 documented source integrations; uncovered a mail-delivery blocker.',
+    'Helped launch 8020ROOF in six weeks; co-built Phoenix across four brands.',
+    'Property experience: +50% daily active users, 70%+ positive CSAT and ~80% fewer reported issues.',
+    'Led Clients reporting improvements: aligned ROI and funnel rules, exposed metric sources and shipped self-serve reports and exports.',
+    'Directed adoption tracking across six internal apps and 40 features, shipping usage dashboards and reusable design-system components.',
+  ],
+  'Metro de Bogotá': [
+    'Designed the corporate website and intranet with the Technology team, including news publishing automation.',
+    'Designed public milestone communications, newspaper and TV campaigns, and materials for events attended by the mayor and president.',
+    'Worked with public response teams to align communications for residents and stakeholders.',
+  ],
+  'Rd Studio': [
+    '3D-modeled furniture and built wood prototypes for restaurants and interior spaces.',
+    'Researched client needs and measured sites; coordinated quotations, production and delivery with manufacturers and distributors.',
+    'Photographed prototypes and finished designs.',
+  ],
+};
 
 const projectOrder = [
   'wenvue',
@@ -19,9 +46,29 @@ const projectOrder = [
   '8020-property-list',
 ];
 
+// Put design, collaboration and implementation tools first. Every tool remains
+// available through the responsive overflow action, without repeating rows.
+const toolPriority = ['Figma', 'Claude Code', 'Codex', 'Photoshop', 'ChatGPT', 'Asana', 'GitHub', 'React', 'Next.js', 'BigQuery', 'Illustrator', 'Jira'];
+const reviewTools = [...resolvedLogos].sort((a,b)=>{
+  const rank=(label:string)=>{const n=toolPriority.indexOf(label);return n<0?toolPriority.length:n;};
+  return rank(a.label)-rank(b.label);
+});
+const reviewSkillGroups=SKILLS.map(group=>({...group,pills:group.items.map(label=>({label}))}));
+
 const orderedProjects = PROJECTS
   .filter((project) => projectOrder.includes(project.id))
-  .sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
+  .sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id))
+  .map(project => {
+    const proposal = getPortfolioProposal(project.id);
+    const story = getCaseStory(project.id);
+    return {
+      ...project,
+      coverImage: proposal?.cover ?? project.coverImage,
+      showcaseTitle: story?.title ?? project.showcaseTitle,
+      showcasePreview: story?.homeHighlight?.context ?? story?.preview ?? proposal?.showcasePreview ?? project.showcasePreview,
+      showcaseMetric: story?.homeHighlight,
+    };
+  });
 
 function DashboardSkeleton() {
   return (
@@ -62,6 +109,9 @@ export const Home: React.FC = () => {
   // taking control away from a person who has started swiping it.
   useEffect(() => {
     const rail = projectsRef.current;
+    // In the calmer review, the rail's peek is user-driven. The next card is
+    // visible at the edge on mobile without an automatic scroll animation.
+    if (APPROVED_PORTFOLIO) return;
     if (!ready || !rail || reduceMotion || !window.matchMedia('(max-width: 699px)').matches) return;
     let stopped = false;
     let frame = 0;
@@ -92,7 +142,7 @@ export const Home: React.FC = () => {
       <main className={'dashboard' + (ready ? ' dashboard--ready' : '') + (activeExperience !== null ? ' dashboard--experience-open' : '') + (hoveredProject ? ' dashboard--project-hovered' : '')}>
         <div className="dashboard__left">
           <section className={'dashboard-hero' + (activeExperience !== null ? ' is-condensed' : '')} aria-label="Introduction">
-            <HeroPhysics active={ready} />
+            <HeroPhysics active={ready} interactive={APPROVED_PORTFOLIO} />
             <h1><span className="dashboard-hero__typed dashboard-hero__typed--name">Germán Alvarez</span></h1>
             <p className="dashboard-hero__description" aria-hidden={activeExperience !== null}>
               I design and build data-heavy B2B SaaS and mobile-first products, from research and metrics to production code.
@@ -119,16 +169,18 @@ export const Home: React.FC = () => {
                       aria-controls={detailsId}
                     >
                       <span className="dashboard-experience__heading">
-                        <strong>{experience.company}</strong>
+                        <strong>{APPROVED_PORTFOLIO && experience.company === 'Rd Studio' ? 'RD Studio' : experience.company}</strong>
                         <span>{experience.role}, {experience.period}</span>
                       </span>
-                      <span className="dashboard-experience__subline" aria-hidden={condensed}>
+                      <span className="dashboard-experience__subline" aria-hidden={condensed && !APPROVED_PORTFOLIO}>
                         <span>{experience.location || 'On-site · Bogotá'}</span>
                       </span>
                     </button>
-                    <div id={detailsId} className="dashboard-experience__details" aria-hidden={!expanded}>
+                    <div id={detailsId} className="dashboard-experience__details" aria-hidden={!expanded} tabIndex={APPROVED_PORTFOLIO && expanded ? 0 : undefined}
+                      data-lenis-prevent={APPROVED_PORTFOLIO ? true : undefined}
+                      onClick={APPROVED_PORTFOLIO ? (event) => event.stopPropagation() : undefined}>
                       <ul>
-                        {experience.description.map((detail) => <li key={detail}>{detail}</li>)}
+                        {(APPROVED_PORTFOLIO ? reviewExperience[experience.company] ?? experience.description : experience.description).map((detail) => <li key={detail}>{detail}</li>)}
                       </ul>
                     </div>
                     <ChevronDown size={15} className={'dashboard-experience__chevron' + (expanded ? ' is-expanded' : '')} aria-hidden="true" />
@@ -137,7 +189,17 @@ export const Home: React.FC = () => {
               })}
             </section>
 
-            <section className="dashboard-skills" aria-label="Skills and tools">
+            <section className="dashboard-skills" aria-label="Skills and tools" data-lenis-prevent={APPROVED_PORTFOLIO ? true : undefined}>
+              {APPROVED_PORTFOLIO ? <>
+                <div className="dashboard-skills__group dashboard-skills__tools-quiet">
+                  <h2>Tool stack</h2>
+                  <ResponsivePills items={reviewTools} rows={2} title="Tools" tools />
+                </div>
+                {reviewSkillGroups.map(group=><div className="dashboard-skills__group" key={group.category}>
+                  <h2>{group.category}</h2>
+                  <ResponsivePills items={group.pills} rows={1} title={group.category}/>
+                </div>)}
+              </> : <>
               <div className="dashboard-skills__tools">
                 <Ticker items={resolvedLogos.slice(0, 10)} duration={92} tools />
                 <Ticker items={resolvedLogos.slice(10, 20)} duration={98} reverse tools />
@@ -155,6 +217,7 @@ export const Home: React.FC = () => {
                   );
                 })}
               </div>
+              </>}
             </section>
           </div>
         </div>
@@ -166,9 +229,9 @@ export const Home: React.FC = () => {
                 to={'/project/' + project.id}
                 key={project.id}
                 className={'dashboard-project' + (hoveredProject === project.id ? ' is-hovered' : '')}
-                onMouseEnter={() => setHoveredProject(project.id)}
-                onMouseLeave={() => setHoveredProject(null)}
-                onFocus={() => setHoveredProject(project.id)}
+                onMouseEnter={() => { if (!APPROVED_PORTFOLIO) setHoveredProject(project.id); }}
+                onMouseLeave={() => { if (!APPROVED_PORTFOLIO) setHoveredProject(null); }}
+                onFocus={() => { if (!APPROVED_PORTFOLIO) setHoveredProject(project.id); }}
                 onBlur={() => setHoveredProject(null)}
                 aria-label={'View ' + project.title + ' project'}
               >
@@ -188,6 +251,7 @@ export const Home: React.FC = () => {
                 </div>
                 <div className="dashboard-project__copy">
                   <h2>{project.showcaseTitle || project.title}</h2>
+                  {project.showcaseMetric && <div className="dashboard-project__metric"><strong>{project.showcaseMetric.value}</strong><span>{project.showcaseMetric.label}</span></div>}
                   <p>{project.showcasePreview || project.subtitle}</p>
                 </div>
                 <span className="dashboard-project__arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>

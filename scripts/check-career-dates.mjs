@@ -21,9 +21,19 @@ function monthIndex(value) {
 
 const jobs = [
   {
-    name: 'Metro de Bogota',
+    name: '8020REI',
+    portfolio: /company: "8020REI",[\s\S]*?period: "([^"]+)"/,
+    cv: /job-heading">Senior Product Designer \| 8020REI<\/p>\s*<p class="job-details">([^|]+)\|/,
+  },
+  {
+    name: 'RD Studio',
+    portfolio: /company: "Rd Studio",[\s\S]*?period: "([^"]+)"/,
+    cv: /job-heading">Industrial Designer \| RD Studio<\/p>\s*<p class="job-details">([^<]+)<\/p>/,
+  },
+  {
+    name: 'Metro de Bogotá',
     portfolio: /company: "Metro de Bogotá",[\s\S]*?period: "([^"]+)"/,
-    cv: /job-heading">Creative Designer \| Metro de Bogota<\/p>\s*<p class="job-details">([^|]+)\|/,
+    cv: /job-heading">Creative Designer \| Metro de Bogotá<\/p>\s*<p class="job-details">([^|]+)\|/,
   },
   {
     name: 'Habi',
@@ -39,12 +49,17 @@ const dates = Object.fromEntries(jobs.map(({ name, portfolio: sitePattern, cv: c
     throw new Error(`${name} dates disagree: portfolio "${siteDate}", CV "${cvDate}"`);
   }
   const [start, end] = siteDate.split(' - ');
-  if (monthIndex(start) > monthIndex(end)) throw new Error(`${name} ends before it starts`);
+  if (end !== 'Present' && monthIndex(start) > monthIndex(end)) throw new Error(`${name} ends before it starts`);
   return [name, { start, end }];
 }));
 
-if (monthIndex(dates['Metro de Bogota'].end) > monthIndex(dates.Habi.start)) {
-  throw new Error('Metro de Bogota and Habi dates overlap');
+const chronological = ['RD Studio', 'Metro de Bogotá', 'Habi', '8020REI'];
+for (let i = 1; i < chronological.length; i++) {
+  const previous = chronological[i - 1];
+  const current = chronological[i];
+  if (monthIndex(dates[previous].end) > monthIndex(dates[current].start)) {
+    throw new Error(`${previous} and ${current} dates overlap`);
+  }
 }
 
-console.log('Career dates match across portfolio and CV, with no Metro/Habi overlap.');
+console.log('All four career date ranges match across portfolio and CV, in chronological order without overlap.');

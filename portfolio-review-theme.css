@@ -1,0 +1,244 @@
+/* Local review v4: Wenvue phone-inspired neutral canvas and surface ladder.
+   Cobalt remains an interactive accent, not a surface tint.
+   The legacy data attribute is retained to keep the local-only preview scoped. */
+html[data-portfolio-review='blue'] {
+  --review-blue: #1049ea;
+  --review-blue-hover: #0c3bc6;
+  --review-blue-ink: #1944cb;
+  --review-blue-on-dark: #86a8ff;
+  --review-white: #ffffff;
+  --review-radius-control: 999px;
+  --review-radius-card: 20px;
+  --review-radius-image: 14px;
+  --review-space: 4px;
+  --review-canvas: #faf9f7;
+  --review-surface: #ffffff;
+  --review-surface-secondary: #f3f2f0;
+  --review-ink: #1c1b19;
+  --review-text: #41403d;
+  --review-muted: #686660;
+  --review-line: #e3e1de;
+  --review-control-line: #888680;
+
+  --app-bg: var(--review-canvas);
+  --app-bg-gradient: none;
+  --grid-bg: none;
+  --app-text: var(--review-ink);
+  --app-scrollbar: #dedcd8;
+  --app-scrollbar-hover: #a7a49f;
+  --accent: var(--review-blue);
+  --accent-soft: rgba(16, 73, 234, .095);
+  --accent-strong: var(--review-blue-ink);
+  --accent-on-dark: var(--review-blue-on-dark);
+  --btn-primary-bg: var(--review-blue);
+  --btn-primary-text: var(--review-white);
+  --btn-primary-hover: var(--review-blue-hover);
+  --btn-outline-border: var(--review-control-line);
+  --btn-outline-text: var(--review-text);
+  --btn-outline-hover: #e9e7e3;
+  --btn-outline-bg: var(--review-surface-secondary);
+  --cursor-dot: var(--review-ink);
+  --cursor-dot-shadow: rgba(28, 27, 25, .18);
+  --reveal-dim: rgba(28, 27, 25, .32);
+  --reveal-bright: var(--review-ink);
+
+  --dash-bg: var(--review-canvas);
+  --dash-surface: var(--review-surface);
+  --dash-ink: var(--review-ink);
+  --dash-heading: var(--review-ink);
+  --dash-muted: var(--review-text);
+  --dash-soft: var(--review-muted);
+  --dash-line: var(--review-line);
+  --dash-pill-line: var(--review-control-line);
+  --dash-accent: var(--review-blue);
+  --dash-role: var(--review-ink);
+  --dash-arrow-ink: var(--review-white);
+  --dash-shape-warm: #d8deeb;
+  --dash-shape-cool: #e2e0dc;
+  --dash-shape-neutral: #e9e7e4;
+
+  --deck-bg: var(--review-canvas);
+  --deck-panel: var(--review-surface);
+  --deck-panel-soft: var(--review-surface-secondary);
+  --deck-text: var(--review-ink);
+  --deck-muted: var(--review-muted);
+  --deck-border: var(--review-line);
+  --deck-line: var(--review-control-line);
+  --deck-control: rgba(255, 255, 255, .96);
+}
+
+html[data-portfolio-review='blue'][data-theme='dark'] {
+  --review-blue: #1049ea;
+  --review-blue-hover: #1958f2;
+  --review-blue-ink: #86a8ff;
+  --review-canvas: #0d0d0d;
+  --review-surface: #191919;
+  --review-surface-secondary: #202020;
+  --review-ink: #f6f5f3;
+  --review-text: #c5c3be;
+  --review-muted: #a6a49f;
+  --review-line: #343433;
+  --review-control-line: #74736e;
+
+  --app-bg-gradient: none;
+  --grid-bg: none;
+  --app-scrollbar: #323232;
+  --app-scrollbar-hover: #666560;
+  --accent-soft: rgba(86, 133, 255, .16);
+  --btn-outline-hover: #272726;
+  --btn-outline-bg: transparent;
+  --cursor-dot: #f6f5f3;
+  --cursor-dot-shadow: rgba(246, 245, 243, .16);
+  --reveal-dim: rgba(246, 245, 243, .24);
+  --dash-shape-warm: #29344b;
+  --dash-shape-cool: #343432;
+  --dash-shape-neutral: #30302e;
+  --deck-control: rgba(25, 25, 25, .96);
+}
+
+/* Unify the legacy utility surfaces and text used by presentation/detail
+   views with the same tokens, without affecting colors inside product media. */
+html[data-portfolio-review='blue'][data-theme] .bg-background,
+html[data-portfolio-review='blue'][data-theme] .bg-\[\#0B0B0B\] { background-color: var(--review-canvas); }
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-900 { background-color: var(--review-surface); }
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-900\/80 { background: color-mix(in srgb, var(--review-surface) 94%, transparent); }
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-900\/50,
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-900\/40 { background: color-mix(in srgb, var(--review-surface-secondary) 68%, var(--review-surface)); }
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-950\/40,
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-950\/50,
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-950\/90,
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-800,
+html[data-portfolio-review='blue'][data-theme] .bg-zinc-700 { background-color: var(--review-surface-secondary); }
+html[data-portfolio-review='blue'][data-theme] .border-zinc-800,
+html[data-portfolio-review='blue'][data-theme] .border-zinc-800\/50,
+html[data-portfolio-review='blue'][data-theme] .border-zinc-900 { border-color: var(--review-line); }
+html[data-portfolio-review='blue'][data-theme] .border-zinc-700,
+html[data-portfolio-review='blue'][data-theme] .border-zinc-500 { border-color: var(--review-control-line); }
+html[data-portfolio-review='blue'][data-theme] .text-zinc-100,
+html[data-portfolio-review='blue'][data-theme] .text-zinc-200 { color: var(--review-ink); }
+html[data-portfolio-review='blue'][data-theme] .text-zinc-300,
+html[data-portfolio-review='blue'][data-theme] .text-zinc-400 { color: var(--review-text); }
+html[data-portfolio-review='blue'][data-theme] .text-zinc-500,
+html[data-portfolio-review='blue'][data-theme] .text-zinc-600,
+html[data-portfolio-review='blue'][data-theme] .text-zinc-700 { color: var(--review-muted); }
+html[data-portfolio-review='blue'][data-theme='light'] .text-white { color: var(--review-ink); }
+html[data-portfolio-review='blue'][data-theme] .btn-primary,
+html[data-portfolio-review='blue'][data-theme] .showcase-cta { color: var(--btn-primary-text); }
+html[data-portfolio-review='blue'][data-theme='light'] .btn-outline:hover,
+html[data-portfolio-review='blue'][data-theme='light'] .btn-outline:focus-visible { background: var(--btn-outline-hover); }
+html[data-portfolio-review='blue'][data-theme] .project-presentation-link { border-color: var(--review-control-line); color: var(--review-muted); }
+html[data-portfolio-review='blue'][data-theme] .project-presentation-link:hover { color: var(--accent-strong); }
+html[data-portfolio-review='blue'] .cursor-glow { background: none; }
+html[data-portfolio-review='blue'] .image-skeleton { background: linear-gradient(135deg, var(--review-surface) 0%, var(--review-surface-secondary) 50%, var(--review-surface) 100%); }
+
+/* Home: white-on-cobalt actions, quieter secondary copy and smaller role/date
+   labels. Do not shrink company names or interactive hit areas. */
+html[data-portfolio-review='blue'] .dashboard-experience__heading > span,
+html[data-portfolio-review='blue'] .dashboard-experience__card.is-expanded .dashboard-experience__heading > span {
+  font-size: 11.5px;
+  line-height: 17px;
+  font-weight: 450;
+}
+html[data-portfolio-review='blue'] .dashboard-project:hover .dashboard-project__arrow,
+html[data-portfolio-review='blue'] .dashboard-project:focus-visible .dashboard-project__arrow {
+  background: var(--review-surface-secondary);
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--review-control-line);
+}
+html[data-portfolio-review='blue'] .dashboard-hero__role { text-shadow: none; }
+html[data-portfolio-review='blue'] .dashboard-project__copy h2 { font-weight: 600; margin-bottom: 8px; }
+html[data-portfolio-review='blue'] .dashboard-project__copy p { line-height: 1.4; -webkit-line-clamp: 3; }
+html[data-portfolio-review='blue'] .dashboard-project__metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; margin-bottom: 6px; color: var(--dash-role); font-size: 11px; font-weight: 550; line-height: 1.2; }
+html[data-portfolio-review='blue'] .dashboard-project__metric strong { font-size: 18px; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+html[data-portfolio-review='blue'] .dashboard-project__metric span { color: var(--dash-muted); }
+html[data-portfolio-review='blue'] .portfolio-nav__button:focus-visible,
+html[data-portfolio-review='blue'] .dashboard-project:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+html[data-portfolio-review='blue'] .portfolio-nav__button:hover,
+html[data-portfolio-review='blue'] .portfolio-nav__button:focus-visible,
+html[data-portfolio-review='blue'] .portfolio-nav__back:hover,
+html[data-portfolio-review='blue'] .dashboard-experience__card:hover .dashboard-experience__chevron { color: var(--accent-strong); border-color: var(--accent-strong); }
+html[data-portfolio-review='blue'] .image-viewer { --viewer-canvas: #0a0a0a; --viewer-panel: #191919; --viewer-control: #262626; --viewer-border: #73716d; }
+
+@media (max-width: 699px) {
+  html[data-portfolio-review='blue'] .dashboard-experience__heading > span,
+  html[data-portfolio-review='blue'] .dashboard-experience__card.is-expanded .dashboard-experience__heading > span { font-size: 11.5px; line-height: 17px; }
+  html[data-portfolio-review='blue'] .dashboard-project__copy p { font-size: 11px; line-height: 1.35; }
+  html[data-portfolio-review='blue'] .dashboard-project__metric strong { font-size: 16px; }
+}
+
+/* Review v3: native display typography, quiet neutral metrics and a
+   width-aware, bounded skills panel instead of duplicated moving tickers. */
+html[data-portfolio-review='blue'] {
+  --review-display-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+html[data-portfolio-review='blue'] :is(.dashboard-hero h1,.dashboard-hero__role,.dashboard-hero__description,.dashboard-project__copy h2,.dashboard-experience__heading strong,.project-detail-card h1,.proposal-summary h2,.proposal-evidence h2,.proposal-evidence h3,.presentation-title,.presentation-cover-copy h1) {
+  font-family:var(--review-display-font);
+}
+html[data-portfolio-review='blue'] .dashboard-hero h1 {font-size:clamp(26px,2.45vw,35px);font-weight:620;letter-spacing:-.038em;line-height:1.14;}
+html[data-portfolio-review='blue'] .dashboard-hero__role {font-size:clamp(24px,2.2vw,31px);font-weight:570;letter-spacing:-.035em;line-height:1.15;}
+html[data-portfolio-review='blue'] .dashboard-hero__description {font-size:clamp(14px,1.18vw,17px);font-weight:400;line-height:1.55;letter-spacing:-.008em;}
+html[data-portfolio-review='blue'] .dashboard-hero__shape {filter:saturate(.75);}
+html[data-portfolio-review='blue'] .dashboard-project__copy h2 {font-size:15px;font-weight:620;letter-spacing:-.018em;line-height:1.27;margin-bottom:7px;}
+html[data-portfolio-review='blue'] .dashboard-project__metric {color:var(--dash-heading);font-size:11.5px;font-weight:500;gap:3px 5px;margin-bottom:5px;}
+html[data-portfolio-review='blue'] .dashboard-project__metric strong {font-size:15.5px;font-weight:620;letter-spacing:-.015em;color:var(--dash-heading);}
+html[data-portfolio-review='blue'] .dashboard-project__metric span {color:var(--dash-muted);font-weight:500;}
+html[data-portfolio-review='blue'] .dashboard-project__copy p {font-size:11.5px;line-height:1.42;}
+html[data-portfolio-review='blue'] .dashboard-experience__heading strong {color:var(--dash-heading);font-size:14px;font-weight:620;letter-spacing:-.015em;}
+html[data-portfolio-review='blue'] .project-detail-card h1 {font-weight:620;letter-spacing:-.035em;}
+html[data-portfolio-review='blue'] .proposal-summary h2 {font-weight:620;letter-spacing:-.035em;}
+html[data-portfolio-review='blue'] .proposal-evidence h2,
+html[data-portfolio-review='blue'] .proposal-evidence h3 {font-weight:600;letter-spacing:-.015em;}
+html[data-portfolio-review='blue'] .case-scan__hero .text-lg {font-family:var(--review-display-font);font-weight:400;line-height:1.5;}
+html[data-portfolio-review='blue'] .dashboard-skills {padding:18px 18px;gap:15px;align-content:space-evenly;grid-template-rows:repeat(4,min-content);}
+html[data-portfolio-review='blue'] .dashboard-skills__group h2 {font-family:var(--review-display-font);font-size:12px;color:var(--dash-heading);font-weight:600;margin:0 0 8px;letter-spacing:-.01em;}
+.quiet-pills {position:relative;min-width:0;width:100%;}
+.quiet-pills__ruler {position:absolute;visibility:hidden;pointer-events:none;display:flex;align-items:center;width:max-content;max-width:none;height:auto;left:0;top:0;overflow:visible;}
+.quiet-pills__ruler>[data-pill-measure] {display:inline-flex;flex:none;}
+.quiet-pills__rows {display:flex;flex-direction:column;gap:6px;min-width:0;}
+.quiet-pills__row {display:flex;align-items:center;flex-wrap:nowrap;gap:6px;min-width:0;}
+.quiet-pills .quiet-pill {height:26px;padding:0 10px;gap:6px;border:1px solid var(--dash-line);background:color-mix(in srgb,var(--dash-bg) 20%,var(--dash-surface));font-size:11px;line-height:1.2;color:var(--dash-muted);}
+.quiet-pills--tools .quiet-pill {height:29px;}
+.quiet-pills .quiet-pill img {width:13px;height:13px;}
+.quiet-pills__more {display:inline-flex;flex:none;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--dash-pill-line);color:var(--dash-heading);background:transparent;font-size:11px;font-weight:550;white-space:nowrap;line-height:1;}
+.quiet-pills--tools .quiet-pills__more {height:29px;}
+.quiet-pills__more:hover {border-color:var(--dash-role);color:var(--dash-role);background:var(--accent-soft);}
+.quiet-pills__more:focus-visible {outline:2px solid var(--accent-strong);outline-offset:2px;}
+.quiet-pills__dialog {position:fixed;inset:0;margin:auto;max-width:min(480px,calc(100vw - 28px));width:100%;max-height:calc(100dvh - 28px);border-radius:22px;overflow:auto;color:var(--dash-heading);background:var(--dash-surface);border:1px solid var(--dash-line);padding:0;box-shadow:0 24px 90px #0005;}
+.quiet-pills__dialog:not([open]) {display:none;}
+.quiet-pills__dialog::backdrop {background:rgba(13,13,13,.64);backdrop-filter:blur(6px);}
+.quiet-pills__dialog-inner {padding:24px;}
+.quiet-pills__dialog header {display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:20px;}
+.quiet-pills__dialog header h2 {font-size:23px!important;margin:0 0 4px!important;}
+.quiet-pills__dialog header p {font-size:12px;color:var(--dash-muted);}
+.quiet-pills__dialog header button {display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--dash-pill-line);color:var(--dash-heading);}
+.quiet-pills__dialog header button:focus-visible {outline:2px solid var(--accent-strong);outline-offset:2px;}
+.quiet-pills__all {display:flex;flex-wrap:wrap;gap:8px;}
+html .quiet-pills__dialog, html .quiet-pills__dialog * {cursor:auto;}
+html .quiet-pills__dialog button {cursor:pointer;}
+/* On very wide displays, grow the project card height with its image and
+   type scale so the photographic covers are not forced into a shallow crop. */
+@media(min-width:1700px){
+  html[data-portfolio-review='blue'] .dashboard-project {flex-basis:clamp(176px,10.8vw,232px);}
+  html[data-portfolio-review='blue'] .dashboard-project__copy h2 {font-size:clamp(15px,0.86vw,17px);}
+  html[data-portfolio-review='blue'] .dashboard-project__copy p {font-size:12px;}
+}
+@media(max-width:699px){
+  html[data-portfolio-review='blue'] .dashboard-hero {min-height:302px;--hero-inset:24px;}
+  html[data-portfolio-review='blue'] .dashboard-hero__physics {height:302px;}
+  html[data-portfolio-review='blue'] .dashboard-hero h1 {top:27px;max-width:none;font-size:clamp(26px,7.6vw,31px);white-space:normal;}
+  html[data-portfolio-review='blue'] .dashboard-hero__description {font-size:16px;line-height:1.5;}
+  html[data-portfolio-review='blue'] .dashboard-hero__role {bottom:26px;font-size:clamp(23px,6.6vw,28px);}
+  html[data-portfolio-review='blue'] .dashboard--experience-open .dashboard-hero {min-height:112px;}
+  html[data-portfolio-review='blue'] .dashboard--experience-open .dashboard-hero h1 {top:50%;}
+  html[data-portfolio-review='blue'] .dashboard-project__copy h2 {font-size:14px;line-height:1.25;margin-bottom:7px;}
+  html[data-portfolio-review='blue'] .dashboard-project__metric strong {font-size:15px;}
+  html[data-portfolio-review='blue'] .dashboard-project__copy p {font-size:11px;line-height:1.35;}
+  html[data-portfolio-review='blue'] .dashboard-skills {min-height:0;padding:22px 18px;align-content:start;gap:20px;}
+  .quiet-pills__dialog-inner {padding:18px;}
+}
+
+/* Neutral, accessible controls; avoid decorative blue cast across the chrome. */
+html[data-portfolio-review='blue'] .portfolio-nav__button,
+html[data-portfolio-review='blue'] .project-presentation-link { border-radius: var(--review-radius-control); }
+html[data-portfolio-review='blue'] .portfolio-nav__button:focus-visible,
+html[data-portfolio-review='blue'] .project-presentation-link:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }

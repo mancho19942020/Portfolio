@@ -1,6 +1,11 @@
+import { APPROVED_PORTFOLIO } from './portfolioRelease';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import './portfolio-review-theme.css';
+
+// Apply the approved visual identity consistently in local and production builds.
+if (APPROVED_PORTFOLIO) document.documentElement.dataset.portfolioReview = 'blue';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

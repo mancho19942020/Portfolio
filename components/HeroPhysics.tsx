@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import type { Body as PhysicsBody, Vector } from 'matter-js';
+import {heroFillGeometry,heroDropX,heroStaticPosition,MAX_EXTRA_SHAPES,SHAPES_PER_PRESS} from './heroFillGeometry';
 
 type HeroPhysicsProps = {
   active: boolean;
+  interactive?: boolean;
 };
 
 const sizeFor = () => {
@@ -11,11 +13,20 @@ const sizeFor = () => {
   return width < 700 ? Math.min(96, width * 0.25) : Math.max(76, Math.min(112, width * 0.075));
 };
 
-export function HeroPhysics({ active }: HeroPhysicsProps) {
+const FULL_HOLD_MS = 2000;
+
+export function HeroPhysics({ active, interactive = false }: HeroPhysicsProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const asteriskRef = useRef<SVGSVGElement>(null);
   const squareRef = useRef<SVGSVGElement>(null);
   const circleRef = useRef<SVGSVGElement>(null);
+  const extraRefs = useRef<(SVGSVGElement | null)[]>([]);
+  const releaseRef = useRef<(() => void) | null>(null);
+  const pendingRef = useRef(0);
+  const release = () => {
+    if (releaseRef.current) releaseRef.current();
+    else pendingRef.current = Math.min(MAX_EXTRA_SHAPES, pendingRef.current + 1);
+  };
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -30,36 +41,76 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
     if (!container || !pointerContainer || !asteriskNode || !squareNode || !circleNode) return;
 
     const nodes = [asteriskNode, squareNode, circleNode];
+    const extras = interactive ? extraRefs.current.filter((node): node is SVGSVGElement => node !== null) : [];
+    let extraCount = 0;
+    let resetTimer: number | undefined;
     let width = container.clientWidth;
     let height = container.clientHeight;
     let size = sizeFor();
+    let fill = heroFillGeometry(width,height,size);
     let disposed = false;
+    const readout = () => { container.dataset.fillCount=String(extraCount); container.dataset.fillCapacity=String(fill.capacity); };
+    const hideExtra = (node:SVGSVGElement) => { node.style.opacity='0'; delete node.dataset.active; };
+    const cancelReset = () => { if(resetTimer!==undefined) window.clearTimeout(resetTimer); resetTimer=undefined; };
+    const scheduleReset = (fn:()=>void,ms=FULL_HOLD_MS) => {
+      if(resetTimer!==undefined)return;
+      resetTimer=window.setTimeout(()=>{resetTimer=undefined;if(!disposed)fn();},ms);
+    };
+    const installRelease = (onRelease: () => void) => {
+      releaseRef.current = onRelease;
+      const pending = pendingRef.current;
+      pendingRef.current = 0;
+      for (let i = 0; i < pending; i++) onRelease();
+    };
+    const takeExtra = () => extraCount++;
+    readout();
 
-    const setNodeSizes = () => nodes.forEach((node) => {
-      node.style.width = `${size}px`;
-      node.style.height = `${size}px`;
+    const setNodeSizes = () => [...nodes, ...extras].forEach((node, index) => {
+      const dimension = index < 3 ? size : fill.dimension;
+      node.style.width = `${dimension}px`;
+      node.style.height = `${dimension}px`;
     });
     setNodeSizes();
-    const draw = (node: SVGSVGElement, x: number, y: number, angle: number) => {
-      node.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, 0) rotate(${angle}rad)`;
+    const draw = (node: SVGSVGElement, x: number, y: number, angle: number, dimension = size) => {
+      node.style.transform = `translate3d(${x - dimension / 2}px, ${y - dimension / 2}px, 0) rotate(${angle}rad)`;
       node.style.opacity = '1';
+      if(node.classList.contains('dashboard-hero__shape--extra')) node.dataset.active='true';
     };
 
     // People who request less motion see the shapes at rest, without a physics loop.
     if (reduceMotion) {
+      const resetStatic=()=>{ extraCount=0;extras.forEach(hideExtra);readout();rest(); };
       const rest = () => {
         width = container.clientWidth;
         height = container.clientHeight;
         size = sizeFor();
+        fill=heroFillGeometry(width,height,size);
         setNodeSizes();
         draw(asteriskNode, width * 0.22, height - size * 0.48, -0.12);
         draw(squareNode, width * 0.48, height - size * 0.38, 0.14);
         draw(circleNode, width * 0.74, height - size * 0.38, 0);
+        extras.slice(0, extraCount).forEach((node, i) => {
+          const p=heroStaticPosition(i,width,height,fill.dimension,Math.max(extraCount,fill.capacity));
+          draw(node,p.x,p.y,p.angle,fill.dimension);
+        });
+        if(extraCount>=fill.capacity) scheduleReset(resetStatic,1300);
+        readout();
       };
       const observer = new ResizeObserver(rest);
       observer.observe(container);
       rest();
-      return () => observer.disconnect();
+      if (extras.length) installRelease(() => {
+        if(resetTimer!==undefined)return;
+        for(let i=0;i<SHAPES_PER_PRESS&&extraCount<fill.capacity;i++) takeExtra();
+        rest();
+      });
+      return () => {
+        disposed=true;
+        cancelReset();
+        observer.disconnect();
+        releaseRef.current = null;
+        extras.forEach(hideExtra);
+      };
     }
 
     let cleanup = () => { disposed = true; };
@@ -72,9 +123,9 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
       engine.positionIterations = 8;
       engine.velocityIterations = 6;
 
-      const makeAsterisk = (x: number, y: number) => Body.create({
-        parts: [0, 60, 120].map((degrees) => Bodies.rectangle(x, y, size, size * 0.24, {
-          chamfer: { radius: size * 0.015 },
+      const makeAsterisk = (x: number, y: number, dimension = size) => Body.create({
+        parts: [0, 60, 120].map((degrees) => Bodies.rectangle(x, y, dimension, dimension * 0.24, {
+          chamfer: { radius: dimension * 0.015 },
           angle: degrees * Math.PI / 180,
         })),
         restitution: 0.16,
@@ -82,7 +133,7 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
         frictionAir: 0.025,
       });
 
-      const shapes = [
+      const shapes: PhysicsBody[] = [
         makeAsterisk(width * 0.22, -size * 0.35),
         Bodies.rectangle(width * 0.48, -size * 0.85, size * 0.74, size * 0.74, {
           chamfer: { radius: size * 0.015 },
@@ -96,6 +147,16 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
           frictionAir: 0.03,
         }),
       ];
+      const makeExtra = (index: number, x: number, y: number) => {
+        const dimension = fill.dimension;
+        const type = index % 3;
+        const options = { restitution: 0.15, friction: 0.6, frictionAir: 0.028 };
+        if (type === 0) return makeAsterisk(x, y, dimension);
+        if (type === 1) return Bodies.rectangle(x, y, dimension * 0.74, dimension * 0.74, {
+          ...options, chamfer: { radius: dimension * 0.015 },
+        });
+        return Bodies.circle(x, y, dimension * 0.38, options);
+      };
       Body.setAngle(shapes[0], -0.18);
       Body.setAngle(shapes[1], 0.15);
       Body.setAngularVelocity(shapes[0], 0.012);
@@ -124,6 +185,38 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
       Composite.add(engine.world, [...shapes, pusher]);
       rebuildWalls();
 
+      // The stage capacity follows the actual visible area. Each press drops
+      // a small batch spread across the full width. Once the pile has filled,
+      // let it settle briefly and reset the stage to its three original shapes.
+      const resetPile=()=>{
+        Composite.remove(engine.world,shapes.splice(3));
+        extras.forEach(hideExtra);
+        extraCount=0;readout();
+        shapes.forEach((body,index)=>{
+          Body.setPosition(body,{x:width*[.22,.48,.74][index],y:-size*(.35+index*.5)});
+          Body.setVelocity(body,{x:0,y:0});
+          Body.setAngle(body,index===0?-.18:index===1?.15:0);
+          Body.setAngularVelocity(body,index===0?.012:index===1?-.009:0);
+          Sleeping.set(body,false);
+        });
+      };
+      if (extras.length) installRelease(() => {
+        if(resetTimer!==undefined)return;
+        for(let j=0;j<SHAPES_PER_PRESS&&extraCount<fill.capacity;j++) {
+          const index=takeExtra();
+          const x=heroDropX(index,width,fill.dimension),y=-fill.dimension*(.45+j*.9);
+          const body=makeExtra(index,x,y);
+          Body.setAngle(body,index%2?.22:-.18);
+          Body.setAngularVelocity(body,index%2?.014:-.014);
+          Body.setVelocity(body,{x:index%2?-.65:.65,y:1.4});
+          shapes.push(body);
+          Composite.add(engine.world,body);
+          draw(extras[index],x,y,body.angle,fill.dimension);
+        }
+        readout();
+        if(extraCount>=fill.capacity)scheduleReset(resetPile);
+      });
+
       const onPointerMove = (event: PointerEvent) => {
         if (event.pointerType === 'touch') return;
         const rect = container.getBoundingClientRect();
@@ -150,24 +243,22 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
         width = nextWidth;
         height = nextHeight;
         const nextSize = sizeFor();
-        if (Math.abs(nextSize - size) > 1) {
-          const ratio = nextSize / size;
-          shapes.forEach((shape) => Body.scale(shape, ratio, ratio));
-          const nextPusherRadius = Math.max(12, nextSize * 0.24);
-          Body.scale(pusher, nextPusherRadius / pusherRadius, nextPusherRadius / pusherRadius);
-          pusherRadius = nextPusherRadius;
-          size = nextSize;
-          setNodeSizes();
+        const nextFill=heroFillGeometry(width,height,nextSize);
+        if(Math.abs(nextSize-size)>1 || Math.abs(nextFill.dimension-fill.dimension)>1) {
+          shapes.forEach((shape,index)=>{const ratio=index<3?nextSize/size:nextFill.dimension/fill.dimension;Body.scale(shape,ratio,ratio);});
+          const nextPusherRadius=Math.max(12,nextSize*.24);
+          Body.scale(pusher,nextPusherRadius/pusherRadius,nextPusherRadius/pusherRadius);
+          pusherRadius=nextPusherRadius;
         }
-        shapes.forEach((shape) => {
-          const horizontalMargin = size * 0.72;
-          const x = Math.max(horizontalMargin, Math.min(width - horizontalMargin, shape.position.x * widthRatio));
-          const bottomExtent = shape.bounds.max.y - shape.position.y;
-          const y = Math.min(height - bottomExtent, shape.position.y + heightDelta);
-          if (x !== shape.position.x || y !== shape.position.y) {
-            Body.setPosition(shape, { x, y });
-          }
+        size=nextSize;fill=nextFill;setNodeSizes();readout();
+        shapes.forEach((shape,index)=>{
+          const horizontalMargin=interactive?(index<3?size:fill.dimension)*.59:size*.72;
+          const x=Math.max(horizontalMargin,Math.min(width-horizontalMargin,shape.position.x*widthRatio));
+          const bottomExtent=shape.bounds.max.y-shape.position.y;
+          const y=Math.min(height-bottomExtent,shape.position.y+heightDelta);
+          if(x!==shape.position.x || y!==shape.position.y)Body.setPosition(shape,{x,y});
         });
+        if(extraCount>=fill.capacity)scheduleReset(resetPile,1300);
         rebuildWalls();
         onPointerLeave();
       };
@@ -175,7 +266,7 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
       resizeObserver.observe(container);
 
       const drawShapes = () => shapes.forEach((shape, index) =>
-        draw(nodes[index], shape.position.x, shape.position.y, shape.angle));
+        draw(index < 3 ? nodes[index] : extras[index - 3], shape.position.x, shape.position.y, shape.angle, index < 3 ? size : fill.dimension));
       drawShapes();
 
       const step = 1000 / 60;
@@ -227,6 +318,9 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
 
       cleanup = () => {
         disposed = true;
+        releaseRef.current = null;
+        cancelReset();
+        extras.forEach(hideExtra);
         stop();
         resizeObserver.disconnect();
         visibilityObserver.disconnect();
@@ -237,10 +331,11 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
         Engine.clear(engine);
       };
     });
-    return () => cleanup();
-  }, [active, reduceMotion]);
+    return () => { releaseRef.current = null; cleanup(); };
+  }, [active, reduceMotion, interactive]);
 
   return (
+    <>
     <div ref={stageRef} className="dashboard-hero__physics" aria-hidden="true">
       <svg ref={asteriskRef} className="dashboard-hero__shape dashboard-hero__shape--asterisk" viewBox="-50 -50 100 100">
         {[0, 60, 120].map((degrees) => (
@@ -253,6 +348,17 @@ export function HeroPhysics({ active }: HeroPhysicsProps) {
       <svg ref={circleRef} className="dashboard-hero__shape dashboard-hero__shape--circle" viewBox="-50 -50 100 100">
         <circle cx="0" cy="0" r="38" />
       </svg>
+      {interactive && Array.from({ length: MAX_EXTRA_SHAPES }, (_, index) => (
+        <svg key={index} ref={node => { extraRefs.current[index] = node; }}
+          className={`dashboard-hero__shape dashboard-hero__shape--${['asterisk', 'square', 'circle'][index % 3]} dashboard-hero__shape--extra`}
+          viewBox="-50 -50 100 100">
+          {index % 3 === 0 ? [0, 60, 120].map(degrees => (
+            <rect key={degrees} x="-50" y="-12" width="100" height="24" rx="1.5" transform={`rotate(${degrees})`} />
+          )) : index % 3 === 1 ? <rect x="-37" y="-37" width="74" height="74" rx="1.5" /> : <circle cx="0" cy="0" r="38" />}
+        </svg>
+      ))}
     </div>
+    {interactive && <button type="button" className="dashboard-hero__release" onClick={release} disabled={!active} title="Release another shape">Do not press</button>}
+    </>
   );
 }

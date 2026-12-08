@@ -1,0 +1,1439 @@
+{
+  "wenvue-exploration": {
+    "file": "wenvue-exploration.webp",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "wenvue-exploration-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-exploration-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-exploration.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "wenvue-current-native": {
+    "file": "wenvue-current-native.webp",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "wenvue-current-native-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-current-native-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-current-native.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "wenvue-new-agent": {
+    "file": "wenvue-new-agent.webp",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "wenvue-new-agent-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-new-agent-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-new-agent.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "roof-properties": {
+    "file": "roof-properties.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-properties-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-properties-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-properties.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-detail": {
+    "file": "roof-detail.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-detail-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-detail-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-detail.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-decision": {
+    "file": "roof-decision.webp",
+    "width": 1600,
+    "height": 366,
+    "sizes": [
+      {
+        "file": "roof-decision-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-decision-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-decision.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-weights": {
+    "file": "roof-weights.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-weights-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-weights-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-weights.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-zip": {
+    "file": "roof-zip.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-zip-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-zip-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-zip.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-strict": {
+    "file": "roof-strict.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-strict-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-strict-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-strict.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-completed": {
+    "file": "roof-completed.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-completed-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-completed-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-completed.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-why": {
+    "file": "roof-why.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-why-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-why-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-why.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-controls": {
+    "file": "roof-controls.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-controls-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-controls-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-controls.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "phoenix-foundations": {
+    "file": "phoenix-foundations.webp",
+    "width": 1600,
+    "height": 756,
+    "sizes": [
+      {
+        "file": "phoenix-foundations-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-foundations-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-foundations.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "phoenix-precision": {
+    "file": "phoenix-precision.webp",
+    "width": 1600,
+    "height": 698,
+    "sizes": [
+      {
+        "file": "phoenix-precision-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-precision-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-precision.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "phoenix-forms": {
+    "file": "phoenix-forms.webp",
+    "width": 1524,
+    "height": 1770,
+    "sizes": [
+      {
+        "file": "phoenix-forms-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-forms-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-forms.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "phoenix-tokens": {
+    "file": "phoenix-tokens.webp",
+    "width": 2160,
+    "height": 866,
+    "sizes": [
+      {
+        "file": "phoenix-tokens-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-tokens-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-tokens.webp",
+        "width": 2160
+      }
+    ]
+  },
+  "phoenix-modes": {
+    "file": "phoenix-modes.webp",
+    "width": 766,
+    "height": 1800,
+    "sizes": [
+      {
+        "file": "phoenix-modes-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-modes.webp",
+        "width": 766
+      }
+    ]
+  },
+  "ask-light": {
+    "file": "ask-light.webp",
+    "width": 1600,
+    "height": 1000,
+    "sizes": [
+      {
+        "file": "ask-light-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-light-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-light.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "ask-dark": {
+    "file": "ask-dark.webp",
+    "width": 1600,
+    "height": 1000,
+    "sizes": [
+      {
+        "file": "ask-dark-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-dark.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "ask-decision": {
+    "file": "ask-decision.webp",
+    "width": 1600,
+    "height": 552,
+    "sizes": [
+      {
+        "file": "ask-decision-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-decision-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-decision.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "ask-mobile": {
+    "file": "ask-mobile.webp",
+    "width": 360,
+    "height": 1400,
+    "sizes": [
+      {
+        "file": "ask-mobile.webp",
+        "width": 360
+      }
+    ]
+  },
+  "ask-tablet": {
+    "file": "ask-tablet.webp",
+    "width": 1180,
+    "height": 1000,
+    "sizes": [
+      {
+        "file": "ask-tablet-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-tablet.webp",
+        "width": 1180
+      }
+    ]
+  },
+  "wenvue-cover-photo-wide": {
+    "file": "wenvue-cover-photo-wide.webp",
+    "width": 1536,
+    "height": 1024,
+    "sizes": [
+      {
+        "file": "wenvue-cover-photo-wide-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-cover-photo-wide-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-cover-photo-wide.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "wenvue-cover-photo-compact": {
+    "file": "wenvue-cover-photo-compact.webp",
+    "width": 1364,
+    "height": 1024,
+    "sizes": [
+      {
+        "file": "wenvue-cover-photo-compact-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-cover-photo-compact-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-cover-photo-compact.webp",
+        "width": 1364
+      }
+    ]
+  },
+  "ask-cover-photo-wide": {
+    "file": "ask-cover-photo-wide.webp",
+    "width": 1536,
+    "height": 1024,
+    "sizes": [
+      {
+        "file": "ask-cover-photo-wide-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-cover-photo-wide-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-cover-photo-wide.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "ask-cover-photo-compact": {
+    "file": "ask-cover-photo-compact.webp",
+    "width": 1364,
+    "height": 1024,
+    "sizes": [
+      {
+        "file": "ask-cover-photo-compact-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-cover-photo-compact-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-cover-photo-compact.webp",
+        "width": 1364
+      }
+    ]
+  },
+  "wenvue-map-runtime-v2": {
+    "file": "wenvue-map-runtime-v2.webp",
+    "width": 3440,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-map-runtime-v2-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-map-runtime-v2-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-map-runtime-v2.webp",
+        "width": 3440
+      }
+    ]
+  },
+  "wenvue-approval-lane-hd": {
+    "file": "wenvue-approval-lane-hd.webp",
+    "width": 7760,
+    "height": 1140,
+    "sizes": [
+      {
+        "file": "wenvue-approval-lane-hd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-approval-lane-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-approval-lane-hd.webp",
+        "width": 7760
+      }
+    ]
+  },
+  "wenvue-create-lane-hd": {
+    "file": "wenvue-create-lane-hd.webp",
+    "width": 6240,
+    "height": 1140,
+    "sizes": [
+      {
+        "file": "wenvue-create-lane-hd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-create-lane-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-create-lane-hd.webp",
+        "width": 6240
+      }
+    ]
+  },
+  "roof-buybox-lane-hd": {
+    "file": "roof-buybox-lane-hd.webp",
+    "width": 6864,
+    "height": 2315,
+    "sizes": [
+      {
+        "file": "roof-buybox-lane-hd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-buybox-lane-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-buybox-lane-hd.webp",
+        "width": 6864
+      }
+    ]
+  },
+  "roof-release-lane-hd": {
+    "file": "roof-release-lane-hd.webp",
+    "width": 6864,
+    "height": 2315,
+    "sizes": [
+      {
+        "file": "roof-release-lane-hd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-release-lane-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-release-lane-hd.webp",
+        "width": 6864
+      }
+    ]
+  },
+  "ask-source-lane-hd": {
+    "file": "ask-source-lane-hd.webp",
+    "width": 8560,
+    "height": 1530,
+    "sizes": [
+      {
+        "file": "ask-source-lane-hd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-source-lane-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-source-lane-hd.webp",
+        "width": 8560
+      }
+    ]
+  },
+  "roof-buybox-canvas-hd": {
+    "file": "roof-buybox-canvas-hd.webp",
+    "width": 6264,
+    "height": 8000,
+    "sizes": [
+      {
+        "file": "roof-buybox-canvas-hd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-buybox-canvas-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-buybox-canvas-hd.webp",
+        "width": 6264
+      }
+    ]
+  },
+  "roof-release-canvas-hd": {
+    "file": "roof-release-canvas-hd.webp",
+    "width": 4058,
+    "height": 8000,
+    "sizes": [
+      {
+        "file": "roof-release-canvas-hd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-release-canvas-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-release-canvas-hd.webp",
+        "width": 4058
+      }
+    ]
+  },
+  "roof-dashboard-v4": {
+    "file": "roof-dashboard-v4.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-dashboard-v4-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-dashboard-v4-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-dashboard-v4.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-buybox-list-v4": {
+    "file": "roof-buybox-list-v4.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-buybox-list-v4-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-buybox-list-v4-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-buybox-list-v4.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roof-release-list-v4": {
+    "file": "roof-release-list-v4.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roof-release-list-v4-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roof-release-list-v4-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roof-release-list-v4.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "phoenix-navigation-v4": {
+    "file": "phoenix-navigation-v4.webp",
+    "width": 1371,
+    "height": 1800,
+    "sizes": [
+      {
+        "file": "phoenix-navigation-v4-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-navigation-v4-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-navigation-v4.webp",
+        "width": 1371
+      }
+    ]
+  },
+  "wenvue-light-v5": {
+    "file": "wenvue-light-v5.webp",
+    "width": 1600,
+    "height": 2660,
+    "sizes": [
+      {
+        "file": "wenvue-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-light-v5.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roofing-properties-light-v5": {
+    "file": "roofing-properties-light-v5.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roofing-properties-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roofing-properties-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roofing-properties-light-v5.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "phoenix-light-v5": {
+    "file": "phoenix-light-v5.webp",
+    "width": 1524,
+    "height": 3311,
+    "sizes": [
+      {
+        "file": "phoenix-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-light-v5.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "ask-light-v5": {
+    "file": "ask-light-v5.webp",
+    "width": 1660,
+    "height": 1775,
+    "sizes": [
+      {
+        "file": "ask-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-light-v5.webp",
+        "width": 1660
+      }
+    ]
+  },
+  "phoenix-actions-overview-v5": {
+    "file": "phoenix-actions-overview-v5.webp",
+    "width": 3936,
+    "height": 2042,
+    "sizes": [
+      {
+        "file": "phoenix-actions-overview-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-actions-overview-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-actions-overview-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "phoenix-actions-overview-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "phoenix-actions-overview-v5.webp",
+        "width": 3936
+      }
+    ]
+  },
+  "phoenix-dark-v5": {
+    "file": "phoenix-dark-v5.webp",
+    "width": 1524,
+    "height": 3311,
+    "sizes": [
+      {
+        "file": "phoenix-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-dark-v5.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "ask-flow-v5": {
+    "file": "ask-flow-v5.webp",
+    "width": 8000,
+    "height": 7394,
+    "sizes": [
+      {
+        "file": "ask-flow-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-flow-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-flow-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "ask-flow-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "ask-flow-v5.webp",
+        "width": 8000
+      }
+    ]
+  },
+  "wenvue-flow-v5": {
+    "file": "wenvue-flow-v5.webp",
+    "width": 8000,
+    "height": 6114,
+    "sizes": [
+      {
+        "file": "wenvue-flow-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-flow-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-flow-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-flow-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-flow-v5.webp",
+        "width": 8000
+      }
+    ]
+  },
+  "roofing-dark-v5": {
+    "file": "roofing-dark-v5.webp",
+    "width": 1600,
+    "height": 1330,
+    "sizes": [
+      {
+        "file": "roofing-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roofing-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roofing-dark-v5.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "phoenix-data-overview-v5": {
+    "file": "phoenix-data-overview-v5.webp",
+    "width": 4284,
+    "height": 4417,
+    "sizes": [
+      {
+        "file": "phoenix-data-overview-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-data-overview-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-data-overview-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "phoenix-data-overview-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "phoenix-data-overview-v5.webp",
+        "width": 4284
+      }
+    ]
+  },
+  "ask-theme-comparison-v5": {
+    "file": "ask-theme-comparison-v5.webp",
+    "width": 3520,
+    "height": 2040,
+    "sizes": [
+      {
+        "file": "ask-theme-comparison-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-theme-comparison-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-theme-comparison-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "ask-theme-comparison-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "ask-theme-comparison-v5.webp",
+        "width": 3520
+      }
+    ]
+  },
+  "roofing-light-v5": {
+    "file": "roofing-light-v5.webp",
+    "width": 1600,
+    "height": 1330,
+    "sizes": [
+      {
+        "file": "roofing-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roofing-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roofing-light-v5.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "wenvue-dark-v5": {
+    "file": "wenvue-dark-v5.webp",
+    "width": 1600,
+    "height": 2660,
+    "sizes": [
+      {
+        "file": "wenvue-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-dark-v5.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "ask-dark-v5": {
+    "file": "ask-dark-v5.webp",
+    "width": 1660,
+    "height": 1775,
+    "sizes": [
+      {
+        "file": "ask-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "ask-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "ask-dark-v5.webp",
+        "width": 1660
+      }
+    ]
+  },
+  "phoenix-actions-dark-v5": {
+    "file": "phoenix-actions-dark-v5.webp",
+    "width": 1524,
+    "height": 586,
+    "sizes": [
+      {
+        "file": "phoenix-actions-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-actions-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-actions-dark-v5.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "wenvue-theme-comparison-v5": {
+    "file": "wenvue-theme-comparison-v5.webp",
+    "width": 3400,
+    "height": 2880,
+    "sizes": [
+      {
+        "file": "wenvue-theme-comparison-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-theme-comparison-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-theme-comparison-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-theme-comparison-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-theme-comparison-v5.webp",
+        "width": 3400
+      }
+    ]
+  },
+  "roofing-properties-dark-v5": {
+    "file": "roofing-properties-dark-v5.webp",
+    "width": 1600,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "roofing-properties-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roofing-properties-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roofing-properties-dark-v5.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "roofing-theme-comparison-v5": {
+    "file": "roofing-theme-comparison-v5.webp",
+    "width": 3400,
+    "height": 1590,
+    "sizes": [
+      {
+        "file": "roofing-theme-comparison-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "roofing-theme-comparison-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "roofing-theme-comparison-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "roofing-theme-comparison-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "roofing-theme-comparison-v5.webp",
+        "width": 3400
+      }
+    ]
+  },
+  "phoenix-actions-light-v5": {
+    "file": "phoenix-actions-light-v5.webp",
+    "width": 1524,
+    "height": 586,
+    "sizes": [
+      {
+        "file": "phoenix-actions-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-actions-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-actions-light-v5.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "wenvue-grid-light-v5": {
+    "file": "wenvue-grid-light-v5.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-grid-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-grid-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-grid-light-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-grid-light-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-grid-light-v5.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-result-dark-v5": {
+    "file": "wenvue-result-dark-v5.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-result-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-result-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-result-dark-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-result-dark-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-result-dark-v5.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-create-dark-v5": {
+    "file": "wenvue-create-dark-v5.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-create-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-create-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-create-dark-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-create-dark-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-create-dark-v5.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-grid-dark-v5": {
+    "file": "wenvue-grid-dark-v5.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-grid-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-grid-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-grid-dark-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-grid-dark-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-grid-dark-v5.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-approval-dark-v5": {
+    "file": "wenvue-approval-dark-v5.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-approval-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-approval-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-approval-dark-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-approval-dark-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-approval-dark-v5.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-appearance-dark-v5": {
+    "file": "wenvue-appearance-dark-v5.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-appearance-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-appearance-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-appearance-dark-v5-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-appearance-dark-v5-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-appearance-dark-v5.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "phoenix-forms-light-v5": {
+    "file": "phoenix-forms-light-v5.webp",
+    "width": 1524,
+    "height": 1770,
+    "sizes": [
+      {
+        "file": "phoenix-forms-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-forms-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-forms-light-v5.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "phoenix-overlays-dark-v5": {
+    "file": "phoenix-overlays-dark-v5.webp",
+    "width": 1486,
+    "height": 1800,
+    "sizes": [
+      {
+        "file": "phoenix-overlays-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-overlays-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-overlays-dark-v5.webp",
+        "width": 1486
+      }
+    ]
+  },
+  "phoenix-overlays-light-v5": {
+    "file": "phoenix-overlays-light-v5.webp",
+    "width": 1524,
+    "height": 1874,
+    "sizes": [
+      {
+        "file": "phoenix-overlays-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-overlays-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-overlays-light-v5.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "phoenix-feedback-dark-v5": {
+    "file": "phoenix-feedback-dark-v5.webp",
+    "width": 1409,
+    "height": 1800,
+    "sizes": [
+      {
+        "file": "phoenix-feedback-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-feedback-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-feedback-dark-v5.webp",
+        "width": 1409
+      }
+    ]
+  },
+  "phoenix-feedback-light-v5": {
+    "file": "phoenix-feedback-light-v5.webp",
+    "width": 1487,
+    "height": 1900,
+    "sizes": [
+      {
+        "file": "phoenix-feedback-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-feedback-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-feedback-light-v5.webp",
+        "width": 1487
+      }
+    ]
+  },
+  "phoenix-navigation-light-v5": {
+    "file": "phoenix-navigation-light-v5.webp",
+    "width": 1448,
+    "height": 1900,
+    "sizes": [
+      {
+        "file": "phoenix-navigation-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-navigation-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-navigation-light-v5.webp",
+        "width": 1448
+      }
+    ]
+  },
+  "phoenix-structure-dark-v5": {
+    "file": "phoenix-structure-dark-v5.webp",
+    "width": 1524,
+    "height": 704,
+    "sizes": [
+      {
+        "file": "phoenix-structure-dark-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-structure-dark-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-structure-dark-v5.webp",
+        "width": 1524
+      }
+    ]
+  },
+  "phoenix-structure-light-v5": {
+    "file": "phoenix-structure-light-v5.webp",
+    "width": 1524,
+    "height": 704,
+    "sizes": [
+      {
+        "file": "phoenix-structure-light-v5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "phoenix-structure-light-v5-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "phoenix-structure-light-v5.webp",
+        "width": 1524
+      }
+    ]
+  }
+}

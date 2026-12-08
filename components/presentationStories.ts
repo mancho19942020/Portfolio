@@ -105,12 +105,12 @@ export const PRESENTATION_STORIES: Record<string, PresentationStory> = {
     successDefinition: 'Turn that manual service into a self-service platform that could support more roofing clients without adding a new person for every account.',
     intendedMetrics: [
       'Retire the operating spreadsheet',
-      'Bring pilot clients into a self-service workflow',
+      'Bring roofing clients into a self-service workflow',
       'Keep every client account isolated and auditable',
     ],
     evidence: [
       'Industry research and interviews with prospective roofing clients exposed the limits of the manual workflow.',
-      'Two pilot clients were receiving monthly property lists through manual Excel exports.',
+      'Roofing clients received monthly property lists through manual Excel exports.',
       'One person assembled, scored, and divided each file by campaign channel.',
       'The company already had more than 100 million property records, but roofing clients did not have a product they could use directly.',
     ],
@@ -121,7 +121,7 @@ export const PRESENTATION_STORIES: Record<string, PresentationStory> = {
       { title: 'Define the Buy Box', detail: 'Translate an investor thesis into reusable rules.' },
       { title: 'Package the list', detail: 'Make the selected opportunity clear and reviewable.' },
       { title: 'Deliver the campaign', detail: 'Connect the list to direct mail and cold-call operations.' },
-      { title: 'Learn from pilots', detail: 'Use live clients to refine the product and the monthly workflow.' },
+      { title: 'Learn from clients', detail: 'Test with clients and refine the monthly workflow.' },
     ],
     decisions: [
       { title: 'Pipeline over feature collection', detail: 'Every screen supports the same journey from criteria to outreach.', tradeoff: 'Lower-priority tools waited until the core path was dependable.' },
@@ -129,13 +129,13 @@ export const PRESENTATION_STORIES: Record<string, PresentationStory> = {
       { title: 'Tenant isolation from day one', detail: 'Each client sees its own data, settings, and campaign activity.', tradeoff: 'Foundational access work came before visible polish.' },
     ],
     observed: [
-      '2 pilot clients live',
-      'The operating spreadsheet retired within 6 weeks',
-      'A five-stage pipeline replaced monthly Excel delivery',
-      'Average monthly output of about 10K direct-mail, 5K cold-call, and 2K SMS records',
+      'Self-serve property marketing launched for clients in six weeks',
+      'A five-stage pipeline connects property selection and multi-channel fulfillment',
+      'Platform remains live for internal and external users',
+      'Source-data quality limited broader adoption; improvement work continues',
     ],
     stillToValidate: [
-      'Retention across a larger client group',
+      'Source-data quality and sustainable client adoption',
       'Cycle-time improvement with repeated use',
       'Unit economics as campaign volume grows',
     ],

@@ -107,7 +107,7 @@ export const WENVUE: Project = {
 
 export const ASK: Project = {
   id: 'ask',
-  title: 'Ask · 8020REI',
+  title: 'Ask / 8020REI',
   showcaseTitle: 'One question, three sources of truth.',
   showcasePreview: 'I turned fragmented team knowledge into a source-linked answer experience. A working AI-assisted internal tool that makes uncertainty visible instead of inventing certainty.',
   subtitle: 'An internal knowledge assistant designed around trust',

@@ -1,3 +1,4 @@
+import { APPROVED_PORTFOLIO } from '../portfolioRelease';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -15,6 +16,9 @@ import {
 } from 'lucide-react';
 import { PROJECTS } from '../constants';
 import type { Project } from '../types';
+import { getPortfolioCover } from '../portfolioProposal';
+import { getCaseStory, getReviewProject } from '../portfolioStory';
+import { createReviewDeck } from './ReviewPresentationSlides';
 import { ImageLightbox } from './ImageLightbox';
 import { LoadingImage } from './LoadingImage';
 import { PRESENTATION_STORIES, type PresentationStory } from './presentationStories';
@@ -78,7 +82,7 @@ const ImageButton: React.FC<{
 };
 
 const buildSlides = (project: Project, story: PresentationStory): Slide[] => {
-  const coverImage = project.coverImage ?? project.images[0];
+  const coverImage = getPortfolioCover(project);
   const coverTitle = project.showcaseTitle ?? project.title;
   const decisionImageIndex = project.images.length > 1 ? 1 : 0;
   const resultImageIndexes = project.images.length > 3
@@ -266,7 +270,9 @@ const isInteractiveTarget = (target: EventTarget | null) => {
 const PresentationDeck: React.FC<{ project: Project; story: PresentationStory }> = ({ project, story }) => {
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
-  const slides = useMemo(() => buildSlides(project, story), [project, story]);
+  const caseStory = getCaseStory(project.id);
+  const review = useMemo(() => caseStory ? createReviewDeck(project, caseStory, story) : undefined, [project, story, caseStory]);
+  const slides = useMemo(() => review?.slides ?? buildSlides(project, story), [project, story, review]);
   const [[index, direction], setSlide] = useState<[number, number]>([0, 0]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const touchStart = useRef<number | null>(null);
@@ -328,6 +334,7 @@ const PresentationDeck: React.FC<{ project: Project; story: PresentationStory }>
       role="region"
       aria-label={`${project.title} presentation`}
       className="presentation-stage"
+      data-review-deck={review ? true : undefined}
       onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
       onTouchEnd={(event) => {
         if (lightboxOpen || touchStart.current === null) return;
@@ -365,15 +372,23 @@ const PresentationDeck: React.FC<{ project: Project; story: PresentationStory }>
         <button type="button" onClick={() => paginate(1)} disabled={index === slides.length - 1} className="presentation-icon-button" aria-label="Next slide"><ChevronRight aria-hidden="true" /></button>
       </footer>
 
-      <ImageLightbox images={project.images} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onNavigate={setLightboxIndex} />
+      <ImageLightbox images={review?.images ?? project.images} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onNavigate={setLightboxIndex} />
     </div>
   );
 };
 
 export const ProjectPresentation: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const project = PROJECTS.find((candidate) => candidate.id === id);
-  const story = id ? PRESENTATION_STORIES[id] : undefined;
+  const baseProject = PROJECTS.find((candidate) => candidate.id === id);
+  const project = baseProject && getReviewProject(baseProject);
+  const original = id ? PRESENTATION_STORIES[id] : undefined;
+  const story = original && APPROVED_PORTFOLIO && id === '8020-metrics-hub' ? {
+    ...original,
+    stakes:'Business answers were scattered across separate systems, slowing operational investigations.',
+    evidence:['Business data originally lived across six separate systems.',...original.evidence.slice(1)],
+    process:original.process.map(step=>({...step,detail:step.detail.replace('across six systems','across data systems')})),
+    observed:['9 documented source integrations (including an optional fixture-aware connector)','143 catalogued widget types across 35 catalogs',...original.observed.slice(2)],
+  } : original;
 
   if (id === '8020-buybox') return <Navigate to="/project/8020-property-list/presentation" replace />;
   if (!project || !story) return <Navigate to="/" replace />;

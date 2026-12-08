@@ -1095,25 +1095,20 @@ const SLIDES: SlideDef[] = [
         </In>
         <div className="mt-5">
           <In delay={0.08}>
-            <SlideTitle sub="Two pilot clients live in production, and the manual spreadsheet handoff retired.">
+            <SlideTitle sub="A self-serve property marketing platform launched for clients in six weeks.">
               From Excel by hand to a self-serve platform
             </SlideTitle>
           </In>
         </div>
         <div className="mt-8 grid md:grid-cols-3 gap-3">
-          <In delay={0.16}><Stat value="2" label="Clients live in production" /></In>
-          <In delay={0.22}><Stat value="~6 wks" label="To retire the Excel handoff" /></In>
+          <In delay={0.16}><Stat value="100M+" label="Property records" /></In>
+          <In delay={0.22}><Stat value="6 weeks" label="To production" /></In>
           <In delay={0.28}><Stat value="5-stage" label="Monthly fulfillment pipeline" /></In>
-        </div>
-        <div className="mt-3 grid grid-cols-3 gap-3">
-          <In delay={0.34}><Stat compact value="~10k" label="Direct mail, per cycle (avg)" /></In>
-          <In delay={0.4}><Stat compact value="~5k" label="Cold calling, per cycle (avg)" /></In>
-          <In delay={0.46}><Stat compact value="~2k" label="SMS, per cycle (avg)" /></In>
         </div>
         <In delay={0.54}>
           <p className="mt-5 text-zinc-400 text-base leading-relaxed">
-            It replaces a manual process that used to be assembled by hand in Excel, and it runs behind backend
-            QA walls that audit the data, so the product ships at the best quality we can deliver.
+            The platform remains live for internal and external users. Source-data quality has limited broader
+            adoption, and the data engineering team is working on improvements.
           </p>
         </In>
       </Slide>

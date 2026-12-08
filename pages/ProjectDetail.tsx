@@ -5,6 +5,9 @@ import { ProjectImage, ProjectNarrativeChapter } from '../types';
 import { NavBar } from '../components/NavBar';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { LoadingImage } from '../components/LoadingImage';
+import { PortfolioDesignSummary, PortfolioEvidence, PortfolioProductGallery, type EvidenceRequest } from '../components/PortfolioEvidence';
+import { getPortfolioProposal, type EvidenceGroup } from '../portfolioProposal';
+import { getCaseStory, getReviewProject } from '../portfolioStory';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, ChevronDown, Presentation, UsersRound, PenLine, Code2, ChartNoAxesCombined, ShieldCheck, Check } from 'lucide-react';
 import nowAppResearchPdf from '../assets/docs/nowapp-research.pdf';
@@ -49,7 +52,7 @@ const ProjectGalleryRail: React.FC<{
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchPriority={index === 0 ? 'high' : 'auto'}
           />
-          {showCaptions && image.caption && <span className="feature-tour__caption">{image.caption}</span>}
+          {showCaptions && <span className="feature-tour__caption">{image.caption ?? image.alt}</span>}
         </button>
       ))}
     </div>
@@ -179,18 +182,28 @@ const buildFallbackChapters = (project: (typeof PROJECTS)[number]): ProjectNarra
       label: 'Act 04',
       title: 'Impact and follow-through',
       paragraphs: [
-        'Success was measured through adoption, execution quality, and confidence in decision making after release.',
+        'The documented delivery and outcomes are listed below.',
       ],
       highlights: project.narrative.outcome,
     },
   ];
 };
 
+const InterviewDepth: React.FC<React.PropsWithChildren<{ enabled: boolean }>> = ({ enabled, children }) => enabled ? (
+  <details className="case-scan__depth section-card project-detail-card">
+    <summary><span><strong>Full case narrative</strong><small>Responsibilities, research, process and results</small></span><ChevronDown size={18} aria-hidden="true" /></summary>
+    <div className="case-scan__depth-content">{children}</div>
+  </details>
+) : <>{children}</>;
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const project = PROJECTS.find((p) => p.id === id);
+  const baseProject = PROJECTS.find((p) => p.id === id);
+  const project = baseProject && getReviewProject(baseProject);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [evidenceRequest, setEvidenceRequest] = useState<EvidenceRequest | null>(null);
+  const [activeEvidence, setActiveEvidence] = useState<EvidenceGroup['id']>('product');
 
   if (id === '8020-buybox') return <Navigate to="/project/8020-property-list" replace />;
 
@@ -204,6 +217,10 @@ export const ProjectDetail: React.FC = () => {
   const showNowAppResearch = project.id === 'freelance-1';
   const chapters = project.narrative.chapters ?? buildFallbackChapters(project);
   const snapshot = project.caseStudySnapshot;
+  const proposal = getPortfolioProposal(project.id);
+  const story = getCaseStory(project.id);
+  const galleryImages = proposal ? proposal.groups.flatMap(group => group.cards.flatMap(card => card.images)) : project.images;
+  const displayTools = project.tools;
 
   const sectionMotion = {
     initial: { opacity: 0, y: 24 },
@@ -213,7 +230,7 @@ export const ProjectDetail: React.FC = () => {
   };
 
   return (
-    <div data-feature-tour={isFeatureTour || undefined} className="project-detail-page min-h-screen text-zinc-100 selection:bg-zinc-700 selection:text-white">
+    <div data-feature-tour={isFeatureTour || undefined} data-portfolio-proposal={proposal ? 'true' : undefined} data-case-scan={story ? 'true' : undefined} className="project-detail-page min-h-screen text-zinc-100 selection:bg-zinc-700 selection:text-white">
       <NavBar />
 
       <main className="project-detail-main">
@@ -224,24 +241,24 @@ export const ProjectDetail: React.FC = () => {
 
             {/* Card 1: Header, tag, title, subtitle, meta, summary */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={story ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className={`${CARD} project-detail-card`}
             >
-              <div className="px-6 md:px-10 py-10 space-y-5">
+              <div className={`px-6 md:px-10 py-10 space-y-5${story ? ' case-scan__hero' : ''}`}>
                 {/* Company tag */}
                 <div className="flex items-center gap-3 flex-wrap">
                   <span
-                    className="px-3 py-1 bg-zinc-800 border border-zinc-700 rounded-full text-[10px] text-zinc-300"
+                    className={story ? "case-scan__category" : "px-3 py-1 bg-zinc-800 border border-zinc-700 rounded-full text-[10px] text-zinc-300"}
                   >
-                    {categoryLabel}
+                    {story?.category ?? categoryLabel}
                   </span>
                 </div>
 
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-[1.1]">
-                    {project.title}
+                    {story?.title ?? project.title}
                   </h1>
                   <Link
                     to={`/project/${project.id}/presentation`}
@@ -253,18 +270,18 @@ export const ProjectDetail: React.FC = () => {
                   </Link>
                 </div>
 
-                <p className="text-xl text-zinc-400 leading-relaxed">{project.subtitle}</p>
+                {!story && <p className="text-xl text-zinc-400 leading-relaxed">{project.subtitle}</p>}
 
-                <p className="text-[10px] text-zinc-500 tracking-[0.03em]">
+                {!story && <p className="text-[10px] text-zinc-500 tracking-[0.03em]">
                   {project.narrative.introduction.company}
                   {' · '}
                   {project.narrative.introduction.industry}
                   {' · '}
                   {project.narrative.introduction.year}
-                </p>
+                </p>}
 
                 <p className="text-lg text-zinc-200 leading-relaxed font-light">
-                  {project.narrative.introduction.summary}
+                  {story?.preview ?? proposal?.heroSummary ?? project.narrative.introduction.summary}
                 </p>
 
                 {showNowAppResearch && (
@@ -282,8 +299,27 @@ export const ProjectDetail: React.FC = () => {
               </div>
             </motion.div>
 
-            <ProjectGalleryRail showCaptions={isFeatureTour} images={project.images} onOpen={setLightboxIndex} label="Project images" />
+            {story && <PortfolioDesignSummary project={project} story={story} proposal={proposal} onShow={cardId => setEvidenceRequest({ cardId, nonce: Date.now() })} />}
+            {proposal ? (
+              <>
+                <div className="proposal-mobile-gallery">
+                  <PortfolioEvidence key={project.id + '-mobile'} proposal={proposal} onOpen={setLightboxIndex} request={evidenceRequest} variant="mobile" active={activeEvidence} onActive={setActiveEvidence} />
+                </div>
+              </>
+            ) : story ? <div className="proposal-mobile-gallery"><PortfolioProductGallery images={project.images} onOpen={setLightboxIndex} /></div> : <ProjectGalleryRail showCaptions={isFeatureTour} images={project.images} onOpen={setLightboxIndex} label="Project images" />}
 
+            {/* Long-form material remains available without crowding the overview. */}
+            <InterviewDepth enabled={Boolean(story)}>
+            {story && (
+              <section className={`${CARD} project-detail-card`}>
+                <div className="px-6 md:px-10 py-8 space-y-3">
+                  <h2 className="project-accent-label text-xs font-bold">Background</h2>
+                  <p className="text-sm text-zinc-300 leading-relaxed">{project.narrative.introduction.summary}</p>
+                  <h3 className="project-accent-label text-xs font-bold">Outcome & scope</h3>
+                  <p className="text-sm text-zinc-300 leading-relaxed">{story.delivered}</p>
+                </div>
+              </section>
+            )}
             {/* Card 2: Role, title, responsibility cards, duration, tools */}
             <motion.div {...sectionMotion} className={`${CARD} project-detail-card`}>
               <div className="px-6 md:px-10 py-10 space-y-6">
@@ -332,7 +368,7 @@ export const ProjectDetail: React.FC = () => {
                       Tools and tech
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {project.tools.map((tool) => (
+                    {displayTools.map((tool) => (
                         <span
                           key={tool}
                           className="px-3.5 py-1.5 rounded-full bg-zinc-900/40 border border-zinc-800 text-[11px] text-zinc-400"
@@ -395,13 +431,14 @@ export const ProjectDetail: React.FC = () => {
                     key={`${chapter.label}-${chapter.title}`}
                     chapter={chapter}
                     index={i}
-                    defaultOpen={i === 0}
+                    defaultOpen={!story && i === 0}
                   />
                 ))}
               </div>
             </motion.div>
 
-            <ProjectGalleryRail showCaptions={isFeatureTour} images={project.images} onOpen={setLightboxIndex} label="Project images after the case narrative" />
+            </InterviewDepth>
+            {!story && !proposal && <ProjectGalleryRail showCaptions={isFeatureTour} images={project.images} onOpen={setLightboxIndex} label="Project images after the case narrative" />}
           </div>
 
           {/* RIGHT COLUMN, sticky image panel */}
@@ -413,7 +450,7 @@ export const ProjectDetail: React.FC = () => {
               data-lenis-prevent
               className="project-detail-aside__rail no-scrollbar"
             >
-              {project.images.map((image, i) => (
+              {proposal ? <PortfolioEvidence key={project.id + '-desktop'} proposal={proposal} onOpen={setLightboxIndex} request={evidenceRequest} variant="desktop" active={activeEvidence} onActive={setActiveEvidence} /> : story ? <PortfolioProductGallery images={project.images} onOpen={setLightboxIndex} /> : project.images.map((image, i) => (
                 <button
                   key={image.src}
                   type="button"
@@ -431,7 +468,7 @@ export const ProjectDetail: React.FC = () => {
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchPriority={i === 0 ? 'high' : 'auto'}
                   />
-                  {isFeatureTour && image.caption && <span className="feature-tour__caption">{image.caption}</span>}
+                  {(isFeatureTour || story) && <span className="feature-tour__caption">{image.caption ?? image.alt}</span>}
                 </button>
               ))}
             </div>
@@ -440,14 +477,14 @@ export const ProjectDetail: React.FC = () => {
 
         <footer className="mt-16 pt-8 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6 text-zinc-600 text-[10px] tracking-[0.02em]">
           <span>
-            {project.title}, {project.category}
+            {story?.title ?? project.title}{!story && `, ${project.category}`}
           </span>
           <span>© 2026 Germán David Alvarez</span>
         </footer>
       </main>
 
       <ImageLightbox
-        images={project.images}
+        images={galleryImages}
         index={lightboxIndex}
         onClose={() => setLightboxIndex(null)}
         onNavigate={(i) => setLightboxIndex(i)}
