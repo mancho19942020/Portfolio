@@ -33,11 +33,11 @@ export const PRESENTATION_STORIES: Record<string, PresentationStory> = {
     ],
     decisions: [
       { title: 'Execution independent of view', detail: 'Tabs, grid, map and resizable terminal placement support different ways of supervising the same running agents.' },
-      { title: 'Delegation with human authority', detail: 'Folded manager-led teams organize work; a queue of independent human approvals keeps consequential decisions with the person.' },
+      { title: 'Delegation with human authority', detail: 'Folded manager-led teams can work across accounts with explicit authorization; independent approvals keep consequential decisions with the person.' },
       { title: 'Proof, not logs', detail: 'Plans and result cards communicate milestones, screenshots and checks in plain language.' },
-      { title: 'The system is code', detail: 'Semantic tokens and shared components govern both themes, including centered reading, table overflow and exact prompt history.' },
+      { title: 'The system is code', detail: 'Manrope, semantic tokens and shared components govern both themes, including centered reading, table overflow and exact prompt history.' },
     ],
-    observed: ['Installable macOS app with Claude Code and Codex', 'Parallel views, map and manager-led teams', 'Floating approvals and evidence-based result cards', 'Coded design system and scripted quality checks'],
+    observed: ['Installable macOS app with Claude Code and Codex', 'Parallel views, map and manager-led teams', 'Floating approvals and evidence-based result cards', 'Guided connections with workspace scope and a paired phone companion', 'Coded design system and scripted quality checks'],
     stillToValidate: ['External user adoption and usability', 'Time saved in multi-agent supervision'],
   },
   ask: {

@@ -54,7 +54,7 @@ const projectOrder = [
 
 // Put design, collaboration and implementation tools first. Every tool remains
 // available through the responsive overflow action, without repeating rows.
-const toolPriority = ['Wenvue', 'Figma', 'Claude Code', 'Codex', 'Photoshop', 'ChatGPT', 'Asana', 'GitHub', 'React', 'Next.js', 'BigQuery', 'Illustrator', 'Jira'];
+const toolPriority = ['wenvue', 'Figma', 'Claude Code', 'Codex', 'Photoshop', 'ChatGPT', 'Asana', 'GitHub', 'React', 'Next.js', 'BigQuery', 'Illustrator', 'Jira'];
 const reviewTools = [...resolvedLogos].sort((a,b)=>{
   const rank=(label:string)=>{const n=toolPriority.indexOf(label);return n<0?toolPriority.length:n;};
   return rank(a.label)-rank(b.label);

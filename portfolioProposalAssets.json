@@ -1087,619 +1087,1227 @@
       }
     ]
   },
-  "wenvue-approval-lane-hd-v6": {
-    "file": "wenvue-approval-lane-hd-v6.webp",
+  "wenvue-approval-lane-hd-v7": {
+    "file": "wenvue-approval-lane-hd-v7.webp",
     "width": 7760,
     "height": 1140,
     "sizes": [
       {
-        "file": "wenvue-approval-lane-hd-v6-640.webp",
+        "file": "wenvue-approval-lane-hd-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-approval-lane-hd-v6-1280.webp",
+        "file": "wenvue-approval-lane-hd-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-approval-lane-hd-v6-1920.webp",
+        "file": "wenvue-approval-lane-hd-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-approval-lane-hd-v6-2560.webp",
+        "file": "wenvue-approval-lane-hd-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-approval-lane-hd-v6.webp",
+        "file": "wenvue-approval-lane-hd-v7.webp",
         "width": 7760
       }
     ]
   },
-  "wenvue-create-lane-hd-v6": {
-    "file": "wenvue-create-lane-hd-v6.webp",
+  "wenvue-connections-lane-v7": {
+    "file": "wenvue-connections-lane-v7.webp",
+    "width": 8000,
+    "height": 983,
+    "sizes": [
+      {
+        "file": "wenvue-connections-lane-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-connections-lane-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-connections-lane-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-connections-lane-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-connections-lane-v7.webp",
+        "width": 8000
+      }
+    ]
+  },
+  "wenvue-create-lane-hd-v7": {
+    "file": "wenvue-create-lane-hd-v7.webp",
     "width": 6240,
     "height": 1140,
     "sizes": [
       {
-        "file": "wenvue-create-lane-hd-v6-640.webp",
+        "file": "wenvue-create-lane-hd-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-create-lane-hd-v6-1280.webp",
+        "file": "wenvue-create-lane-hd-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-create-lane-hd-v6-1920.webp",
+        "file": "wenvue-create-lane-hd-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-create-lane-hd-v6-2560.webp",
+        "file": "wenvue-create-lane-hd-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-create-lane-hd-v6.webp",
+        "file": "wenvue-create-lane-hd-v7.webp",
         "width": 6240
       }
     ]
   },
-  "wenvue-current-native-v6": {
-    "file": "wenvue-current-native-v6.webp",
+  "wenvue-current-native-v7": {
+    "file": "wenvue-current-native-v7.webp",
     "width": 1440,
     "height": 900,
     "sizes": [
       {
-        "file": "wenvue-current-native-v6-640.webp",
+        "file": "wenvue-current-native-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-current-native-v6-1280.webp",
+        "file": "wenvue-current-native-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-current-native-v6.webp",
+        "file": "wenvue-current-native-v7.webp",
         "width": 1440
       }
     ]
   },
-  "wenvue-dark-v6": {
-    "file": "wenvue-dark-v6.webp",
+  "wenvue-dark-v7": {
+    "file": "wenvue-dark-v7.webp",
     "width": 1600,
     "height": 4530,
     "sizes": [
       {
-        "file": "wenvue-dark-v6-640.webp",
+        "file": "wenvue-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-dark-v6-1280.webp",
+        "file": "wenvue-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-dark-v6.webp",
+        "file": "wenvue-dark-v7.webp",
         "width": 1600
       }
     ]
   },
-  "wenvue-flow-v6": {
-    "file": "wenvue-flow-v6.webp",
-    "width": 7914,
-    "height": 8000,
-    "sizes": [
-      {
-        "file": "wenvue-flow-v6-640.webp",
-        "width": 640
-      },
-      {
-        "file": "wenvue-flow-v6-1280.webp",
-        "width": 1280
-      },
-      {
-        "file": "wenvue-flow-v6-1920.webp",
-        "width": 1920
-      },
-      {
-        "file": "wenvue-flow-v6-2560.webp",
-        "width": 2560
-      },
-      {
-        "file": "wenvue-flow-v6.webp",
-        "width": 7914
-      }
-    ]
-  },
-  "wenvue-light-v6": {
-    "file": "wenvue-light-v6.webp",
+  "wenvue-light-v7": {
+    "file": "wenvue-light-v7.webp",
     "width": 1600,
     "height": 4530,
     "sizes": [
       {
-        "file": "wenvue-light-v6-640.webp",
+        "file": "wenvue-light-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-light-v6-1280.webp",
+        "file": "wenvue-light-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-light-v6.webp",
+        "file": "wenvue-light-v7.webp",
         "width": 1600
       }
     ]
   },
-  "wenvue-new-agent-v6": {
-    "file": "wenvue-new-agent-v6.webp",
+  "wenvue-new-agent-v7": {
+    "file": "wenvue-new-agent-v7.webp",
     "width": 1440,
     "height": 900,
     "sizes": [
       {
-        "file": "wenvue-new-agent-v6-640.webp",
+        "file": "wenvue-new-agent-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-new-agent-v6-1280.webp",
+        "file": "wenvue-new-agent-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-new-agent-v6.webp",
+        "file": "wenvue-new-agent-v7.webp",
         "width": 1440
       }
     ]
   },
-  "wenvue-reading-lane-v6": {
-    "file": "wenvue-reading-lane-v6.webp",
+  "wenvue-reading-lane-v7": {
+    "file": "wenvue-reading-lane-v7.webp",
     "width": 6240,
     "height": 2260,
     "sizes": [
       {
-        "file": "wenvue-reading-lane-v6-640.webp",
+        "file": "wenvue-reading-lane-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-reading-lane-v6-1280.webp",
+        "file": "wenvue-reading-lane-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-reading-lane-v6-1920.webp",
+        "file": "wenvue-reading-lane-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-reading-lane-v6-2560.webp",
+        "file": "wenvue-reading-lane-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-reading-lane-v6.webp",
+        "file": "wenvue-reading-lane-v7.webp",
         "width": 6240
       }
     ]
   },
-  "wenvue-theme-comparison-v6": {
-    "file": "wenvue-theme-comparison-v6.webp",
+  "wenvue-team-onboarding-lane-v7": {
+    "file": "wenvue-team-onboarding-lane-v7.webp",
+    "width": 7760,
+    "height": 1140,
+    "sizes": [
+      {
+        "file": "wenvue-team-onboarding-lane-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-team-onboarding-lane-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-team-onboarding-lane-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-team-onboarding-lane-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-team-onboarding-lane-v7.webp",
+        "width": 7760
+      }
+    ]
+  },
+  "wenvue-theme-comparison-v7": {
+    "file": "wenvue-theme-comparison-v7.webp",
     "width": 3400,
     "height": 4750,
     "sizes": [
       {
-        "file": "wenvue-theme-comparison-v6-640.webp",
+        "file": "wenvue-theme-comparison-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-theme-comparison-v6-1280.webp",
+        "file": "wenvue-theme-comparison-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-theme-comparison-v6-1920.webp",
+        "file": "wenvue-theme-comparison-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-theme-comparison-v6-2560.webp",
+        "file": "wenvue-theme-comparison-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-theme-comparison-v6.webp",
+        "file": "wenvue-theme-comparison-v7.webp",
         "width": 3400
       }
     ]
   },
-  "wenvue-appearance-dark-v6": {
-    "file": "wenvue-appearance-dark-v6.webp",
+  "wenvue-appearance-dark-v7": {
+    "file": "wenvue-appearance-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-appearance-dark-v6-640.webp",
+        "file": "wenvue-appearance-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-appearance-dark-v6-1280.webp",
+        "file": "wenvue-appearance-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-appearance-dark-v6-1920.webp",
+        "file": "wenvue-appearance-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-appearance-dark-v6-2560.webp",
+        "file": "wenvue-appearance-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-appearance-dark-v6.webp",
+        "file": "wenvue-appearance-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-approval-dark-v6": {
-    "file": "wenvue-approval-dark-v6.webp",
+  "wenvue-approval-dark-v7": {
+    "file": "wenvue-approval-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-approval-dark-v6-640.webp",
+        "file": "wenvue-approval-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-approval-dark-v6-1280.webp",
+        "file": "wenvue-approval-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-approval-dark-v6-1920.webp",
+        "file": "wenvue-approval-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-approval-dark-v6-2560.webp",
+        "file": "wenvue-approval-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-approval-dark-v6.webp",
+        "file": "wenvue-approval-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-create-dark-v6": {
-    "file": "wenvue-create-dark-v6.webp",
+  "wenvue-asana-setup-dark-v7": {
+    "file": "wenvue-asana-setup-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-create-dark-v6-640.webp",
+        "file": "wenvue-asana-setup-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-create-dark-v6-1280.webp",
+        "file": "wenvue-asana-setup-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-create-dark-v6-1920.webp",
+        "file": "wenvue-asana-setup-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-create-dark-v6-2560.webp",
+        "file": "wenvue-asana-setup-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-create-dark-v6.webp",
+        "file": "wenvue-asana-setup-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-files-dark-v6": {
-    "file": "wenvue-files-dark-v6.webp",
+  "wenvue-catalog-dark-v7": {
+    "file": "wenvue-catalog-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-files-dark-v6-640.webp",
+        "file": "wenvue-catalog-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-files-dark-v6-1280.webp",
+        "file": "wenvue-catalog-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-files-dark-v6-1920.webp",
+        "file": "wenvue-catalog-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-files-dark-v6-2560.webp",
+        "file": "wenvue-catalog-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-files-dark-v6.webp",
+        "file": "wenvue-catalog-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-grid-dark-v6": {
-    "file": "wenvue-grid-dark-v6.webp",
+  "wenvue-catalog-light-v7": {
+    "file": "wenvue-catalog-light-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-grid-dark-v6-640.webp",
+        "file": "wenvue-catalog-light-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-grid-dark-v6-1280.webp",
+        "file": "wenvue-catalog-light-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-grid-dark-v6-1920.webp",
+        "file": "wenvue-catalog-light-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-grid-dark-v6-2560.webp",
+        "file": "wenvue-catalog-light-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-grid-dark-v6.webp",
+        "file": "wenvue-catalog-light-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-grid-light-v6": {
-    "file": "wenvue-grid-light-v6.webp",
+  "wenvue-connections-dark-v7": {
+    "file": "wenvue-connections-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-grid-light-v6-640.webp",
+        "file": "wenvue-connections-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-grid-light-v6-1280.webp",
+        "file": "wenvue-connections-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-grid-light-v6-1920.webp",
+        "file": "wenvue-connections-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-grid-light-v6-2560.webp",
+        "file": "wenvue-connections-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-grid-light-v6.webp",
+        "file": "wenvue-connections-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-map-runtime-v6": {
-    "file": "wenvue-map-runtime-v6.webp",
+  "wenvue-connections-light-v7": {
+    "file": "wenvue-connections-light-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-connections-light-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-connections-light-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-connections-light-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-connections-light-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-connections-light-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-create-dark-v7": {
+    "file": "wenvue-create-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-create-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-create-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-create-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-create-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-create-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-custom-connection-dark-v7": {
+    "file": "wenvue-custom-connection-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-custom-connection-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-custom-connection-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-custom-connection-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-custom-connection-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-custom-connection-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-demo-connections-dark-v7": {
+    "file": "wenvue-demo-connections-dark-v7.webp",
+    "width": 1600,
+    "height": 1000,
+    "sizes": [
+      {
+        "file": "wenvue-demo-connections-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-demo-connections-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-demo-connections-dark-v7.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "wenvue-demo-phone-dark-v7": {
+    "file": "wenvue-demo-phone-dark-v7.webp",
+    "width": 1600,
+    "height": 1000,
+    "sizes": [
+      {
+        "file": "wenvue-demo-phone-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-demo-phone-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-demo-phone-dark-v7.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "wenvue-figma-native-dark-v7": {
+    "file": "wenvue-figma-native-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-figma-native-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-figma-native-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-figma-native-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-figma-native-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-figma-native-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-files-dark-v7": {
+    "file": "wenvue-files-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-files-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-files-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-files-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-files-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-files-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-grid-dark-v7": {
+    "file": "wenvue-grid-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-grid-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-grid-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-grid-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-grid-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-grid-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-grid-light-v7": {
+    "file": "wenvue-grid-light-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-grid-light-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-grid-light-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-grid-light-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-grid-light-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-grid-light-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-map-runtime-v7": {
+    "file": "wenvue-map-runtime-v7.webp",
     "width": 3440,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-map-runtime-v6-640.webp",
+        "file": "wenvue-map-runtime-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-map-runtime-v6-1280.webp",
+        "file": "wenvue-map-runtime-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-map-runtime-v6-1920.webp",
+        "file": "wenvue-map-runtime-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-map-runtime-v6-2560.webp",
+        "file": "wenvue-map-runtime-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-map-runtime-v6.webp",
+        "file": "wenvue-map-runtime-v7.webp",
         "width": 3440
       }
     ]
   },
-  "wenvue-permission-queue-dark-v6": {
-    "file": "wenvue-permission-queue-dark-v6.webp",
+  "wenvue-mixed-account-approval-dark-v7": {
+    "file": "wenvue-mixed-account-approval-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-permission-queue-dark-v6-640.webp",
+        "file": "wenvue-mixed-account-approval-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-permission-queue-dark-v6-1280.webp",
+        "file": "wenvue-mixed-account-approval-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-permission-queue-dark-v6-1920.webp",
+        "file": "wenvue-mixed-account-approval-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-permission-queue-dark-v6-2560.webp",
+        "file": "wenvue-mixed-account-approval-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-permission-queue-dark-v6.webp",
+        "file": "wenvue-mixed-account-approval-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-prompt-history-dark-v6": {
-    "file": "wenvue-prompt-history-dark-v6.webp",
+  "wenvue-mixed-account-team-dark-v7": {
+    "file": "wenvue-mixed-account-team-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-prompt-history-dark-v6-640.webp",
+        "file": "wenvue-mixed-account-team-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-prompt-history-dark-v6-1280.webp",
+        "file": "wenvue-mixed-account-team-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-prompt-history-dark-v6-1920.webp",
+        "file": "wenvue-mixed-account-team-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-prompt-history-dark-v6-2560.webp",
+        "file": "wenvue-mixed-account-team-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-prompt-history-dark-v6.webp",
+        "file": "wenvue-mixed-account-team-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-result-dark-v6": {
-    "file": "wenvue-result-dark-v6.webp",
+  "wenvue-notion-signin-dark-v7": {
+    "file": "wenvue-notion-signin-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-result-dark-v6-640.webp",
+        "file": "wenvue-notion-signin-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-result-dark-v6-1280.webp",
+        "file": "wenvue-notion-signin-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-result-dark-v6-1920.webp",
+        "file": "wenvue-notion-signin-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-result-dark-v6-2560.webp",
+        "file": "wenvue-notion-signin-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-result-dark-v6.webp",
+        "file": "wenvue-notion-signin-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-team-folded-dark-v6": {
-    "file": "wenvue-team-folded-dark-v6.webp",
+  "wenvue-permission-queue-dark-v7": {
+    "file": "wenvue-permission-queue-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-team-folded-dark-v6-640.webp",
+        "file": "wenvue-permission-queue-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-team-folded-dark-v6-1280.webp",
+        "file": "wenvue-permission-queue-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-team-folded-dark-v6-1920.webp",
+        "file": "wenvue-permission-queue-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-team-folded-dark-v6-2560.webp",
+        "file": "wenvue-permission-queue-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-team-folded-dark-v6.webp",
+        "file": "wenvue-permission-queue-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-team-open-dark-v6": {
-    "file": "wenvue-team-open-dark-v6.webp",
+  "wenvue-phone-conversation-dark-v7": {
+    "file": "wenvue-phone-conversation-dark-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-conversation-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-conversation-dark-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-sessions-dark-v7": {
+    "file": "wenvue-phone-sessions-dark-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-sessions-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-sessions-dark-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-sessions-light-v7": {
+    "file": "wenvue-phone-sessions-light-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-sessions-light-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-sessions-light-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-prompt-history-dark-v7": {
+    "file": "wenvue-prompt-history-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-team-open-dark-v6-640.webp",
+        "file": "wenvue-prompt-history-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-team-open-dark-v6-1280.webp",
+        "file": "wenvue-prompt-history-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-team-open-dark-v6-1920.webp",
+        "file": "wenvue-prompt-history-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-team-open-dark-v6-2560.webp",
+        "file": "wenvue-prompt-history-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-team-open-dark-v6.webp",
+        "file": "wenvue-prompt-history-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-terminal-placement-dark-v6": {
-    "file": "wenvue-terminal-placement-dark-v6.webp",
+  "wenvue-result-dark-v7": {
+    "file": "wenvue-result-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-terminal-placement-dark-v6-640.webp",
+        "file": "wenvue-result-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-terminal-placement-dark-v6-1280.webp",
+        "file": "wenvue-result-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-terminal-placement-dark-v6-1920.webp",
+        "file": "wenvue-result-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-terminal-placement-dark-v6-2560.webp",
+        "file": "wenvue-result-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-terminal-placement-dark-v6.webp",
+        "file": "wenvue-result-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-terminal-right-dark-v6": {
-    "file": "wenvue-terminal-right-dark-v6.webp",
+  "wenvue-team-folded-dark-v7": {
+    "file": "wenvue-team-folded-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-terminal-right-dark-v6-640.webp",
+        "file": "wenvue-team-folded-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-terminal-right-dark-v6-1280.webp",
+        "file": "wenvue-team-folded-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-terminal-right-dark-v6-1920.webp",
+        "file": "wenvue-team-folded-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-terminal-right-dark-v6-2560.webp",
+        "file": "wenvue-team-folded-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-terminal-right-dark-v6.webp",
+        "file": "wenvue-team-folded-dark-v7.webp",
         "width": 3200
       }
     ]
   },
-  "wenvue-wide-table-dark-v6": {
-    "file": "wenvue-wide-table-dark-v6.webp",
+  "wenvue-team-open-dark-v7": {
+    "file": "wenvue-team-open-dark-v7.webp",
     "width": 3200,
     "height": 2000,
     "sizes": [
       {
-        "file": "wenvue-wide-table-dark-v6-640.webp",
+        "file": "wenvue-team-open-dark-v7-640.webp",
         "width": 640
       },
       {
-        "file": "wenvue-wide-table-dark-v6-1280.webp",
+        "file": "wenvue-team-open-dark-v7-1280.webp",
         "width": 1280
       },
       {
-        "file": "wenvue-wide-table-dark-v6-1920.webp",
+        "file": "wenvue-team-open-dark-v7-1920.webp",
         "width": 1920
       },
       {
-        "file": "wenvue-wide-table-dark-v6-2560.webp",
+        "file": "wenvue-team-open-dark-v7-2560.webp",
         "width": 2560
       },
       {
-        "file": "wenvue-wide-table-dark-v6.webp",
+        "file": "wenvue-team-open-dark-v7.webp",
         "width": 3200
+      }
+    ]
+  },
+  "wenvue-terminal-placement-dark-v7": {
+    "file": "wenvue-terminal-placement-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-terminal-placement-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-terminal-placement-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-terminal-placement-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-terminal-placement-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-terminal-placement-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-terminal-right-dark-v7": {
+    "file": "wenvue-terminal-right-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-terminal-right-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-terminal-right-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-terminal-right-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-terminal-right-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-terminal-right-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-welcome-dark-v7": {
+    "file": "wenvue-welcome-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-welcome-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-welcome-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-welcome-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-welcome-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-welcome-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-wide-table-dark-v7": {
+    "file": "wenvue-wide-table-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-wide-table-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-wide-table-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-wide-table-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-wide-table-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-wide-table-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-workspace-access-dark-v7": {
+    "file": "wenvue-workspace-access-dark-v7.webp",
+    "width": 3200,
+    "height": 2000,
+    "sizes": [
+      {
+        "file": "wenvue-workspace-access-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-workspace-access-dark-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-workspace-access-dark-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-workspace-access-dark-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-workspace-access-dark-v7.webp",
+        "width": 3200
+      }
+    ]
+  },
+  "wenvue-flow-v7": {
+    "file": "wenvue-flow-v7.webp",
+    "width": 5791,
+    "height": 8000,
+    "sizes": [
+      {
+        "file": "wenvue-flow-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-flow-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-flow-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-flow-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-flow-v7.webp",
+        "width": 5791
+      }
+    ]
+  },
+  "wenvue-phone-lane-v7": {
+    "file": "wenvue-phone-lane-v7.webp",
+    "width": 3820,
+    "height": 1070,
+    "sizes": [
+      {
+        "file": "wenvue-phone-lane-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-lane-v7-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-phone-lane-v7-1920.webp",
+        "width": 1920
+      },
+      {
+        "file": "wenvue-phone-lane-v7-2560.webp",
+        "width": 2560
+      },
+      {
+        "file": "wenvue-phone-lane-v7.webp",
+        "width": 3820
+      }
+    ]
+  },
+  "wenvue-phone-system-v7": {
+    "file": "wenvue-phone-system-v7.webp",
+    "width": 1040,
+    "height": 1430,
+    "sizes": [
+      {
+        "file": "wenvue-phone-system-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-system-v7.webp",
+        "width": 1040
+      }
+    ]
+  },
+  "wenvue-phone-create-dark-v7": {
+    "file": "wenvue-phone-create-dark-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-create-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-create-dark-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-create-light-v7": {
+    "file": "wenvue-phone-create-light-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-create-light-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-create-light-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-create-options-dark-v7": {
+    "file": "wenvue-phone-create-options-dark-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-create-options-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-create-options-dark-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-create-options-light-v7": {
+    "file": "wenvue-phone-create-options-light-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-create-options-light-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-create-options-light-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-filters-dark-v7": {
+    "file": "wenvue-phone-filters-dark-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-filters-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-filters-dark-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-health-dark-v7": {
+    "file": "wenvue-phone-health-dark-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-health-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-health-dark-v7.webp",
+        "width": 780
+      }
+    ]
+  },
+  "wenvue-phone-review-dark-v7": {
+    "file": "wenvue-phone-review-dark-v7.webp",
+    "width": 780,
+    "height": 1688,
+    "sizes": [
+      {
+        "file": "wenvue-phone-review-dark-v7-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-phone-review-dark-v7.webp",
+        "width": 780
       }
     ]
   }
