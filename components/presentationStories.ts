@@ -24,7 +24,7 @@ export const PRESENTATION_STORIES: Record<string, PresentationStory> = {
     successDefinition: 'Let a person direct many agents, stay in control of decisions and review proof of work without reading every log.',
     intendedMetrics: ['Less time spent switching contexts', 'Fewer missed or delayed decisions', 'Confidence in reviewed deliverables'],
     evidence: ['My daily workflow involved several parallel coding agents.', 'Agents needed to continue executing when views changed.', 'A working desktop application let me test real interaction states rather than static mockups.'],
-    insight: 'The scarce resource is human attention, not the number of agents.',
+    insight: 'The scarce resource is human attention, not the number of agents. Give reading room and make supervision controls discoverable without clutter.',
     process: [
       { title: 'Frame the problem', detail: 'Identify repeated supervision tasks in my own workflow.' },
       { title: 'Design in code', detail: 'Direct AI collaborators to build and refine actual interactions.' },
@@ -32,10 +32,10 @@ export const PRESENTATION_STORIES: Record<string, PresentationStory> = {
       { title: 'Dogfood and verify', detail: 'Use the app and review visual evidence and scripted end-to-end scenarios.' },
     ],
     decisions: [
-      { title: 'Execution independent of view', detail: 'Tabs, grid and map support different ways of supervising the same running agents.' },
-      { title: 'Delegation with human authority', detail: 'Manager-led teams organize work; approvals keep consequential decisions with the person.' },
+      { title: 'Execution independent of view', detail: 'Tabs, grid, map and resizable terminal placement support different ways of supervising the same running agents.' },
+      { title: 'Delegation with human authority', detail: 'Folded manager-led teams organize work; a queue of independent human approvals keeps consequential decisions with the person.' },
       { title: 'Proof, not logs', detail: 'Plans and result cards communicate milestones, screenshots and checks in plain language.' },
-      { title: 'The system is code', detail: 'Semantic tokens and shared components govern the interface in both themes.' },
+      { title: 'The system is code', detail: 'Semantic tokens and shared components govern both themes, including centered reading, table overflow and exact prompt history.' },
     ],
     observed: ['Installable macOS app with Claude Code and Codex', 'Parallel views, map and manager-led teams', 'Floating approvals and evidence-based result cards', 'Coded design system and scripted quality checks'],
     stillToValidate: ['External user adoption and usability', 'Time saved in multi-agent supervision'],
