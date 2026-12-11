@@ -2474,8 +2474,8 @@
   },
   "wenvue-profile-activity-dark-v8": {
     "file": "wenvue-profile-activity-dark-v8.webp",
-    "width": 1380,
-    "height": 1310,
+    "width": 1456,
+    "height": 1116,
     "sizes": [
       {
         "file": "wenvue-profile-activity-dark-v8-640.webp",
@@ -2487,14 +2487,14 @@
       },
       {
         "file": "wenvue-profile-activity-dark-v8.webp",
-        "width": 1380
+        "width": 1456
       }
     ]
   },
   "wenvue-profile-activity-light-v8": {
     "file": "wenvue-profile-activity-light-v8.webp",
-    "width": 1380,
-    "height": 1310,
+    "width": 1456,
+    "height": 1116,
     "sizes": [
       {
         "file": "wenvue-profile-activity-light-v8-640.webp",
@@ -2506,7 +2506,7 @@
       },
       {
         "file": "wenvue-profile-activity-light-v8.webp",
-        "width": 1380
+        "width": 1456
       }
     ]
   },
@@ -2528,7 +2528,7 @@
   "wenvue-experience-lane-v8": {
     "file": "wenvue-experience-lane-v8.webp",
     "width": 4560,
-    "height": 3040,
+    "height": 3990,
     "sizes": [
       {
         "file": "wenvue-experience-lane-v8-640.webp",
@@ -2569,7 +2569,7 @@
   },
   "wenvue-flow-v8": {
     "file": "wenvue-flow-v8.webp",
-    "width": 4644,
+    "width": 4381,
     "height": 8000,
     "sizes": [
       {
@@ -2590,7 +2590,7 @@
       },
       {
         "file": "wenvue-flow-v8.webp",
-        "width": 4644
+        "width": 4381
       }
     ]
   },
@@ -2609,6 +2609,44 @@
       },
       {
         "file": "wenvue-current-native-v8.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "wenvue-activity-native-dark-v9": {
+    "file": "wenvue-activity-native-dark-v9.webp",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "wenvue-activity-native-dark-v9-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-activity-native-dark-v9-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-activity-native-dark-v9.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "wenvue-activity-native-light-v9": {
+    "file": "wenvue-activity-native-light-v9.webp",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+      {
+        "file": "wenvue-activity-native-light-v9-640.webp",
+        "width": 640
+      },
+      {
+        "file": "wenvue-activity-native-light-v9-1280.webp",
+        "width": 1280
+      },
+      {
+        "file": "wenvue-activity-native-light-v9.webp",
         "width": 1440
       }
     ]
